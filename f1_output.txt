@@ -1,0 +1,1633 @@
+26/04/27 02:21:08 INFO SparkContext: Running Spark version 3.5.5
+26/04/27 02:21:08 INFO SparkContext: OS info Linux, 6.17.0-1007-aws, amd64
+26/04/27 02:21:08 INFO SparkContext: Java version 11.0.30
+26/04/27 02:21:08 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/04/27 02:21:08 INFO ResourceUtils: ==============================================================
+26/04/27 02:21:08 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/04/27 02:21:08 INFO ResourceUtils: ==============================================================
+26/04/27 02:21:08 INFO SparkContext: Submitted application: Wine Quality Training
+26/04/27 02:21:08 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/04/27 02:21:08 INFO ResourceProfile: Limiting resource is cpu
+26/04/27 02:21:08 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/04/27 02:21:08 INFO SecurityManager: Changing view acls to: ubuntu
+26/04/27 02:21:08 INFO SecurityManager: Changing modify acls to: ubuntu
+26/04/27 02:21:08 INFO SecurityManager: Changing view acls groups to: 
+26/04/27 02:21:08 INFO SecurityManager: Changing modify acls groups to: 
+26/04/27 02:21:08 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: ubuntu; groups with view permissions: EMPTY; users with modify permissions: ubuntu; groups with modify permissions: EMPTY
+26/04/27 02:21:09 INFO Utils: Successfully started service 'sparkDriver' on port 42043.
+26/04/27 02:21:09 INFO SparkEnv: Registering MapOutputTracker
+26/04/27 02:21:09 INFO SparkEnv: Registering BlockManagerMaster
+26/04/27 02:21:09 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/04/27 02:21:09 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/04/27 02:21:09 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/04/27 02:21:09 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-8af59252-56ea-4c9e-9997-2cd57af51ca8
+26/04/27 02:21:09 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/04/27 02:21:09 INFO SparkEnv: Registering OutputCommitCoordinator
+26/04/27 02:21:09 INFO JettyUtils: Start Jetty 172.31.28.204:4040 for SparkUI
+26/04/27 02:21:09 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/04/27 02:21:09 INFO SparkContext: Added JAR file:/home/ubuntu/WineQualitySpark/target/wine-quality-spark-1.0.jar at spark://ip-172-31-28-204.ec2.internal:42043/jars/wine-quality-spark-1.0.jar with timestamp 1777256468646
+26/04/27 02:21:09 INFO Executor: Starting executor ID driver on host ip-172-31-28-204.ec2.internal
+26/04/27 02:21:09 INFO Executor: OS info Linux, 6.17.0-1007-aws, amd64
+26/04/27 02:21:09 INFO Executor: Java version 11.0.30
+26/04/27 02:21:09 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/04/27 02:21:09 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@6f8aba08 for default.
+26/04/27 02:21:09 INFO Executor: Fetching spark://ip-172-31-28-204.ec2.internal:42043/jars/wine-quality-spark-1.0.jar with timestamp 1777256468646
+26/04/27 02:21:10 INFO TransportClientFactory: Successfully created connection to ip-172-31-28-204.ec2.internal/172.31.28.204:42043 after 40 ms (0 ms spent in bootstraps)
+26/04/27 02:21:10 INFO Utils: Fetching spark://ip-172-31-28-204.ec2.internal:42043/jars/wine-quality-spark-1.0.jar to /tmp/spark-53aa990f-1e34-45e9-b211-23a1b54f43cb/userFiles-e078015c-3f96-460a-8ca0-fd19304052e0/fetchFileTemp10951514737190917899.tmp
+26/04/27 02:21:10 INFO Executor: Adding file:/tmp/spark-53aa990f-1e34-45e9-b211-23a1b54f43cb/userFiles-e078015c-3f96-460a-8ca0-fd19304052e0/wine-quality-spark-1.0.jar to class loader default
+26/04/27 02:21:10 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 40117.
+26/04/27 02:21:10 INFO NettyBlockTransferService: Server created on ip-172-31-28-204.ec2.internal:40117
+26/04/27 02:21:10 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/04/27 02:21:10 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, ip-172-31-28-204.ec2.internal, 40117, None)
+26/04/27 02:21:10 INFO BlockManagerMasterEndpoint: Registering block manager ip-172-31-28-204.ec2.internal:40117 with 434.4 MiB RAM, BlockManagerId(driver, ip-172-31-28-204.ec2.internal, 40117, None)
+26/04/27 02:21:10 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, ip-172-31-28-204.ec2.internal, 40117, None)
+26/04/27 02:21:10 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, ip-172-31-28-204.ec2.internal, 40117, None)
+26/04/27 02:21:10 INFO SharedState: Setting hive.metastore.warehouse.dir ('null') to the value of spark.sql.warehouse.dir.
+26/04/27 02:21:10 INFO SharedState: Warehouse path is 'file:/home/ubuntu/WineQualitySpark/spark-warehouse'.
+26/04/27 02:21:11 INFO InMemoryFileIndex: It took 64 ms to list leaf files for 1 paths.
+26/04/27 02:21:11 INFO InMemoryFileIndex: It took 4 ms to list leaf files for 1 paths.
+26/04/27 02:21:14 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:14 INFO FileSourceStrategy: Post-Scan Filters: (length(trim(value#0, None)) > 0)
+26/04/27 02:21:15 INFO CodeGenerator: Code generated in 326.683494 ms
+26/04/27 02:21:15 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 200.0 KiB, free 434.2 MiB)
+26/04/27 02:21:15 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 434.2 MiB)
+26/04/27 02:21:15 INFO BlockManagerInfo: Added broadcast_0_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.4 MiB)
+26/04/27 02:21:15 INFO SparkContext: Created broadcast 0 from csv at TrainModel.java:21
+26/04/27 02:21:15 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:15 INFO SparkContext: Starting job: csv at TrainModel.java:21
+26/04/27 02:21:15 INFO DAGScheduler: Got job 0 (csv at TrainModel.java:21) with 1 output partitions
+26/04/27 02:21:15 INFO DAGScheduler: Final stage: ResultStage 0 (csv at TrainModel.java:21)
+26/04/27 02:21:15 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:15 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:15 INFO DAGScheduler: Submitting ResultStage 0 (MapPartitionsRDD[3] at csv at TrainModel.java:21), which has no missing parents
+26/04/27 02:21:16 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 13.5 KiB, free 434.2 MiB)
+26/04/27 02:21:16 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 6.4 KiB, free 434.2 MiB)
+26/04/27 02:21:16 INFO BlockManagerInfo: Added broadcast_1_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 6.4 KiB, free: 434.4 MiB)
+26/04/27 02:21:16 INFO SparkContext: Created broadcast 1 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:16 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 0 (MapPartitionsRDD[3] at csv at TrainModel.java:21) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:16 INFO TaskSchedulerImpl: Adding task set 0.0 with 1 tasks resource profile 0
+26/04/27 02:21:16 INFO TaskSetManager: Starting task 0.0 in stage 0.0 (TID 0) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9820 bytes) 
+26/04/27 02:21:16 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/04/27 02:21:16 INFO CodeGenerator: Code generated in 18.44574 ms
+26/04/27 02:21:16 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/TrainingDataset.csv, range: 0-68804, partition values: [empty row]
+26/04/27 02:21:16 INFO CodeGenerator: Code generated in 23.903 ms
+26/04/27 02:21:16 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1768 bytes result sent to driver
+26/04/27 02:21:16 INFO TaskSetManager: Finished task 0.0 in stage 0.0 (TID 0) in 318 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:16 INFO TaskSchedulerImpl: Removed TaskSet 0.0, whose tasks have all completed, from pool 
+26/04/27 02:21:16 INFO DAGScheduler: ResultStage 0 (csv at TrainModel.java:21) finished in 0.534 s
+26/04/27 02:21:16 INFO DAGScheduler: Job 0 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:16 INFO TaskSchedulerImpl: Killing all running tasks in stage 0: Stage finished
+26/04/27 02:21:16 INFO DAGScheduler: Job 0 finished: csv at TrainModel.java:21, took 0.612767 s
+26/04/27 02:21:16 INFO CodeGenerator: Code generated in 18.355784 ms
+26/04/27 02:21:16 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:16 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:16 INFO MemoryStore: Block broadcast_2 stored as values in memory (estimated size 200.0 KiB, free 434.0 MiB)
+26/04/27 02:21:16 INFO MemoryStore: Block broadcast_2_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.9 MiB)
+26/04/27 02:21:16 INFO BlockManagerInfo: Added broadcast_2_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:16 INFO SparkContext: Created broadcast 2 from csv at TrainModel.java:21
+26/04/27 02:21:16 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:16 INFO SparkContext: Starting job: csv at TrainModel.java:21
+26/04/27 02:21:16 INFO DAGScheduler: Got job 1 (csv at TrainModel.java:21) with 1 output partitions
+26/04/27 02:21:16 INFO DAGScheduler: Final stage: ResultStage 1 (csv at TrainModel.java:21)
+26/04/27 02:21:16 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:16 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:16 INFO DAGScheduler: Submitting ResultStage 1 (MapPartitionsRDD[9] at csv at TrainModel.java:21), which has no missing parents
+26/04/27 02:21:16 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 28.0 KiB, free 433.9 MiB)
+26/04/27 02:21:16 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 12.9 KiB, free 433.9 MiB)
+26/04/27 02:21:16 INFO BlockManagerInfo: Added broadcast_3_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 12.9 KiB, free: 434.3 MiB)
+26/04/27 02:21:16 INFO SparkContext: Created broadcast 3 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:16 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 1 (MapPartitionsRDD[9] at csv at TrainModel.java:21) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:16 INFO TaskSchedulerImpl: Adding task set 1.0 with 1 tasks resource profile 0
+26/04/27 02:21:16 INFO TaskSetManager: Starting task 0.0 in stage 1.0 (TID 1) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9820 bytes) 
+26/04/27 02:21:16 INFO Executor: Running task 0.0 in stage 1.0 (TID 1)
+26/04/27 02:21:16 INFO CodeGenerator: Code generated in 16.368627 ms
+26/04/27 02:21:16 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/TrainingDataset.csv, range: 0-68804, partition values: [empty row]
+26/04/27 02:21:17 INFO Executor: Finished task 0.0 in stage 1.0 (TID 1). 1661 bytes result sent to driver
+26/04/27 02:21:17 INFO TaskSetManager: Finished task 0.0 in stage 1.0 (TID 1) in 249 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:17 INFO DAGScheduler: ResultStage 1 (csv at TrainModel.java:21) finished in 0.307 s
+26/04/27 02:21:17 INFO DAGScheduler: Job 1 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Removed TaskSet 1.0, whose tasks have all completed, from pool 
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Killing all running tasks in stage 1: Stage finished
+26/04/27 02:21:17 INFO DAGScheduler: Job 1 finished: csv at TrainModel.java:21, took 0.322801 s
+26/04/27 02:21:17 INFO InMemoryFileIndex: It took 6 ms to list leaf files for 1 paths.
+26/04/27 02:21:17 INFO InMemoryFileIndex: It took 4 ms to list leaf files for 1 paths.
+26/04/27 02:21:17 INFO BlockManagerInfo: Removed broadcast_0_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Removed broadcast_3_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 12.9 KiB, free: 434.4 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Removed broadcast_1_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 6.4 KiB, free: 434.4 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Removed broadcast_2_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.4 MiB)
+26/04/27 02:21:17 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:17 INFO FileSourceStrategy: Post-Scan Filters: (length(trim(value#41, None)) > 0)
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 200.0 KiB, free 434.2 MiB)
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 434.2 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Added broadcast_4_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.4 MiB)
+26/04/27 02:21:17 INFO SparkContext: Created broadcast 4 from csv at TrainModel.java:29
+26/04/27 02:21:17 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:17 INFO SparkContext: Starting job: csv at TrainModel.java:29
+26/04/27 02:21:17 INFO DAGScheduler: Got job 2 (csv at TrainModel.java:29) with 1 output partitions
+26/04/27 02:21:17 INFO DAGScheduler: Final stage: ResultStage 2 (csv at TrainModel.java:29)
+26/04/27 02:21:17 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:17 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:17 INFO DAGScheduler: Submitting ResultStage 2 (MapPartitionsRDD[13] at csv at TrainModel.java:29), which has no missing parents
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 13.5 KiB, free 434.2 MiB)
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 6.4 KiB, free 434.2 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Added broadcast_5_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 6.4 KiB, free: 434.4 MiB)
+26/04/27 02:21:17 INFO SparkContext: Created broadcast 5 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:17 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 2 (MapPartitionsRDD[13] at csv at TrainModel.java:29) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Adding task set 2.0 with 1 tasks resource profile 0
+26/04/27 02:21:17 INFO TaskSetManager: Starting task 0.0 in stage 2.0 (TID 2) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9822 bytes) 
+26/04/27 02:21:17 INFO Executor: Running task 0.0 in stage 2.0 (TID 2)
+26/04/27 02:21:17 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/ValidationDataset.csv, range: 0-8760, partition values: [empty row]
+26/04/27 02:21:17 INFO Executor: Finished task 0.0 in stage 2.0 (TID 2). 1728 bytes result sent to driver
+26/04/27 02:21:17 INFO TaskSetManager: Finished task 0.0 in stage 2.0 (TID 2) in 34 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Removed TaskSet 2.0, whose tasks have all completed, from pool 
+26/04/27 02:21:17 INFO DAGScheduler: ResultStage 2 (csv at TrainModel.java:29) finished in 0.045 s
+26/04/27 02:21:17 INFO DAGScheduler: Job 2 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Killing all running tasks in stage 2: Stage finished
+26/04/27 02:21:17 INFO DAGScheduler: Job 2 finished: csv at TrainModel.java:29, took 0.054079 s
+26/04/27 02:21:17 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:17 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_6 stored as values in memory (estimated size 200.0 KiB, free 434.0 MiB)
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_6_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.9 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Added broadcast_6_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:17 INFO SparkContext: Created broadcast 6 from csv at TrainModel.java:29
+26/04/27 02:21:17 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:17 INFO SparkContext: Starting job: csv at TrainModel.java:29
+26/04/27 02:21:17 INFO DAGScheduler: Got job 3 (csv at TrainModel.java:29) with 1 output partitions
+26/04/27 02:21:17 INFO DAGScheduler: Final stage: ResultStage 3 (csv at TrainModel.java:29)
+26/04/27 02:21:17 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:17 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:17 INFO DAGScheduler: Submitting ResultStage 3 (MapPartitionsRDD[19] at csv at TrainModel.java:29), which has no missing parents
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 28.0 KiB, free 433.9 MiB)
+26/04/27 02:21:17 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 12.9 KiB, free 433.9 MiB)
+26/04/27 02:21:17 INFO BlockManagerInfo: Added broadcast_7_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 12.9 KiB, free: 434.3 MiB)
+26/04/27 02:21:17 INFO SparkContext: Created broadcast 7 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:17 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 3 (MapPartitionsRDD[19] at csv at TrainModel.java:29) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Adding task set 3.0 with 1 tasks resource profile 0
+26/04/27 02:21:17 INFO TaskSetManager: Starting task 0.0 in stage 3.0 (TID 3) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9822 bytes) 
+26/04/27 02:21:17 INFO Executor: Running task 0.0 in stage 3.0 (TID 3)
+26/04/27 02:21:17 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/ValidationDataset.csv, range: 0-8760, partition values: [empty row]
+26/04/27 02:21:17 INFO Executor: Finished task 0.0 in stage 3.0 (TID 3). 1618 bytes result sent to driver
+26/04/27 02:21:17 INFO TaskSetManager: Finished task 0.0 in stage 3.0 (TID 3) in 41 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Removed TaskSet 3.0, whose tasks have all completed, from pool 
+26/04/27 02:21:17 INFO DAGScheduler: ResultStage 3 (csv at TrainModel.java:29) finished in 0.059 s
+26/04/27 02:21:17 INFO DAGScheduler: Job 3 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:17 INFO TaskSchedulerImpl: Killing all running tasks in stage 3: Stage finished
+26/04/27 02:21:17 INFO DAGScheduler: Job 3 finished: csv at TrainModel.java:29, took 0.069424 s
+26/04/27 02:21:18 INFO Instrumentation: [c1a64ad0] Stage class: RandomForestClassifier
+26/04/27 02:21:18 INFO Instrumentation: [c1a64ad0] Stage uid: rfc_d290a3826ae9
+26/04/27 02:21:18 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:18 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:18 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 199.9 KiB, free 433.7 MiB)
+26/04/27 02:21:18 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.7 MiB)
+26/04/27 02:21:18 INFO BlockManagerInfo: Added broadcast_8_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:18 INFO SparkContext: Created broadcast 8 from rdd at Instrumentation.scala:62
+26/04/27 02:21:18 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:18 INFO DAGScheduler: Registering RDD 23 (rdd at Instrumentation.scala:62) as input to shuffle 0
+26/04/27 02:21:18 INFO DAGScheduler: Got map stage job 4 (rdd at Instrumentation.scala:62) with 1 output partitions
+26/04/27 02:21:18 INFO DAGScheduler: Final stage: ShuffleMapStage 4 (rdd at Instrumentation.scala:62)
+26/04/27 02:21:18 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:18 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:18 INFO DAGScheduler: Submitting ShuffleMapStage 4 (MapPartitionsRDD[23] at rdd at Instrumentation.scala:62), which has no missing parents
+26/04/27 02:21:18 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 16.2 KiB, free 433.6 MiB)
+26/04/27 02:21:18 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 8.0 KiB, free 433.6 MiB)
+26/04/27 02:21:18 INFO BlockManagerInfo: Added broadcast_9_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:18 INFO SparkContext: Created broadcast 9 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:18 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 4 (MapPartitionsRDD[23] at rdd at Instrumentation.scala:62) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:18 INFO TaskSchedulerImpl: Adding task set 4.0 with 1 tasks resource profile 0
+26/04/27 02:21:18 INFO TaskSetManager: Starting task 0.0 in stage 4.0 (TID 4) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9809 bytes) 
+26/04/27 02:21:18 INFO Executor: Running task 0.0 in stage 4.0 (TID 4)
+26/04/27 02:21:18 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/TrainingDataset.csv, range: 0-68804, partition values: [empty row]
+26/04/27 02:21:18 INFO CodeGenerator: Code generated in 46.597762 ms
+26/04/27 02:21:18 INFO BlockManagerInfo: Removed broadcast_7_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 12.9 KiB, free: 434.3 MiB)
+26/04/27 02:21:18 INFO BlockManagerInfo: Removed broadcast_5_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 6.4 KiB, free: 434.3 MiB)
+26/04/27 02:21:18 INFO BlockManagerInfo: Removed broadcast_4_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:18 INFO BlockManagerInfo: Removed broadcast_6_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.4 MiB)
+26/04/27 02:21:18 INFO Executor: Finished task 0.0 in stage 4.0 (TID 4). 1823 bytes result sent to driver
+26/04/27 02:21:18 INFO TaskSetManager: Finished task 0.0 in stage 4.0 (TID 4) in 414 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:18 INFO TaskSchedulerImpl: Removed TaskSet 4.0, whose tasks have all completed, from pool 
+26/04/27 02:21:18 INFO DAGScheduler: ShuffleMapStage 4 (rdd at Instrumentation.scala:62) finished in 0.438 s
+26/04/27 02:21:18 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:18 INFO DAGScheduler: running: Set()
+26/04/27 02:21:18 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:18 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 68.564171 ms
+26/04/27 02:21:19 INFO Instrumentation: [c1a64ad0] training: numPartitions=6 storageLevel=StorageLevel(1 replicas)
+26/04/27 02:21:19 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:19 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 15.000058 ms
+26/04/27 02:21:19 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 199.9 KiB, free 434.0 MiB)
+26/04/27 02:21:19 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.9 MiB)
+26/04/27 02:21:19 INFO BlockManagerInfo: Added broadcast_10_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:19 INFO SparkContext: Created broadcast 10 from take at DatasetUtils.scala:193
+26/04/27 02:21:19 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:19 INFO DAGScheduler: Registering RDD 33 (take at DatasetUtils.scala:193) as input to shuffle 1
+26/04/27 02:21:19 INFO DAGScheduler: Got map stage job 5 (take at DatasetUtils.scala:193) with 1 output partitions
+26/04/27 02:21:19 INFO DAGScheduler: Final stage: ShuffleMapStage 5 (take at DatasetUtils.scala:193)
+26/04/27 02:21:19 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:19 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:19 INFO DAGScheduler: Submitting ShuffleMapStage 5 (MapPartitionsRDD[33] at take at DatasetUtils.scala:193), which has no missing parents
+26/04/27 02:21:19 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 17.3 KiB, free 433.9 MiB)
+26/04/27 02:21:19 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 8.5 KiB, free 433.9 MiB)
+26/04/27 02:21:19 INFO BlockManagerInfo: Added broadcast_11_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:19 INFO SparkContext: Created broadcast 11 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:19 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 5 (MapPartitionsRDD[33] at take at DatasetUtils.scala:193) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:19 INFO TaskSchedulerImpl: Adding task set 5.0 with 1 tasks resource profile 0
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 0.0 in stage 5.0 (TID 5) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9809 bytes) 
+26/04/27 02:21:19 INFO Executor: Running task 0.0 in stage 5.0 (TID 5)
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 15.990545 ms
+26/04/27 02:21:19 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/TrainingDataset.csv, range: 0-68804, partition values: [empty row]
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 15.188342 ms
+26/04/27 02:21:19 INFO Executor: Finished task 0.0 in stage 5.0 (TID 5). 1809 bytes result sent to driver
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 0.0 in stage 5.0 (TID 5) in 88 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:19 INFO TaskSchedulerImpl: Removed TaskSet 5.0, whose tasks have all completed, from pool 
+26/04/27 02:21:19 INFO DAGScheduler: ShuffleMapStage 5 (take at DatasetUtils.scala:193) finished in 0.102 s
+26/04/27 02:21:19 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:19 INFO DAGScheduler: running: Set()
+26/04/27 02:21:19 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:19 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 37.145673 ms
+26/04/27 02:21:19 INFO DAGScheduler: Registering RDD 36 (take at DatasetUtils.scala:193) as input to shuffle 2
+26/04/27 02:21:19 INFO DAGScheduler: Got map stage job 6 (take at DatasetUtils.scala:193) with 6 output partitions
+26/04/27 02:21:19 INFO DAGScheduler: Final stage: ShuffleMapStage 7 (take at DatasetUtils.scala:193)
+26/04/27 02:21:19 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 6)
+26/04/27 02:21:19 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:19 INFO DAGScheduler: Submitting ShuffleMapStage 7 (MapPartitionsRDD[36] at take at DatasetUtils.scala:193), which has no missing parents
+26/04/27 02:21:19 INFO MemoryStore: Block broadcast_12 stored as values in memory (estimated size 19.9 KiB, free 433.9 MiB)
+26/04/27 02:21:19 INFO MemoryStore: Block broadcast_12_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 433.9 MiB)
+26/04/27 02:21:19 INFO BlockManagerInfo: Added broadcast_12_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.7 KiB, free: 434.3 MiB)
+26/04/27 02:21:19 INFO SparkContext: Created broadcast 12 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:19 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 7 (MapPartitionsRDD[36] at take at DatasetUtils.scala:193) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:19 INFO TaskSchedulerImpl: Adding task set 7.0 with 6 tasks resource profile 0
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 0.0 in stage 7.0 (TID 6) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 1.0 in stage 7.0 (TID 7) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:19 INFO Executor: Running task 0.0 in stage 7.0 (TID 6)
+26/04/27 02:21:19 INFO Executor: Running task 1.0 in stage 7.0 (TID 7)
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Getting 1 (156.0 B) non-empty blocks including 1 (156.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Getting 1 (156.0 B) non-empty blocks including 1 (156.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 14 ms
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 17 ms
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 57.873506 ms
+26/04/27 02:21:19 INFO Executor: Finished task 1.0 in stage 7.0 (TID 7). 4156 bytes result sent to driver
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 2.0 in stage 7.0 (TID 8) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:19 INFO Executor: Finished task 0.0 in stage 7.0 (TID 6). 4156 bytes result sent to driver
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 3.0 in stage 7.0 (TID 9) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 0.0 in stage 7.0 (TID 6) in 158 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:19 INFO Executor: Running task 2.0 in stage 7.0 (TID 8)
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 1.0 in stage 7.0 (TID 7) in 156 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:19 INFO Executor: Running task 3.0 in stage 7.0 (TID 9)
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Getting 1 (156.0 B) non-empty blocks including 1 (156.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Getting 1 (156.0 B) non-empty blocks including 1 (156.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 4 ms
+26/04/27 02:21:19 INFO Executor: Finished task 2.0 in stage 7.0 (TID 8). 4156 bytes result sent to driver
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 4.0 in stage 7.0 (TID 10) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 2.0 in stage 7.0 (TID 8) in 30 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:19 INFO Executor: Finished task 3.0 in stage 7.0 (TID 9). 4156 bytes result sent to driver
+26/04/27 02:21:19 INFO Executor: Running task 4.0 in stage 7.0 (TID 10)
+26/04/27 02:21:19 INFO TaskSetManager: Starting task 5.0 in stage 7.0 (TID 11) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:19 INFO Executor: Running task 5.0 in stage 7.0 (TID 11)
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 3.0 in stage 7.0 (TID 9) in 37 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Getting 1 (156.0 B) non-empty blocks including 1 (156.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Getting 1 (156.0 B) non-empty blocks including 1 (156.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:19 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:19 INFO Executor: Finished task 4.0 in stage 7.0 (TID 10). 4156 bytes result sent to driver
+26/04/27 02:21:19 INFO Executor: Finished task 5.0 in stage 7.0 (TID 11). 4156 bytes result sent to driver
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 4.0 in stage 7.0 (TID 10) in 33 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:19 INFO TaskSetManager: Finished task 5.0 in stage 7.0 (TID 11) in 28 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:19 INFO TaskSchedulerImpl: Removed TaskSet 7.0, whose tasks have all completed, from pool 
+26/04/27 02:21:19 INFO DAGScheduler: ShuffleMapStage 7 (take at DatasetUtils.scala:193) finished in 0.234 s
+26/04/27 02:21:19 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:19 INFO DAGScheduler: running: Set()
+26/04/27 02:21:19 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:19 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:19 INFO CodeGenerator: Code generated in 23.988098 ms
+26/04/27 02:21:20 INFO SparkContext: Starting job: take at DatasetUtils.scala:193
+26/04/27 02:21:20 INFO DAGScheduler: Got job 7 (take at DatasetUtils.scala:193) with 1 output partitions
+26/04/27 02:21:20 INFO DAGScheduler: Final stage: ResultStage 10 (take at DatasetUtils.scala:193)
+26/04/27 02:21:20 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 9)
+26/04/27 02:21:20 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:20 INFO DAGScheduler: Submitting ResultStage 10 (MapPartitionsRDD[39] at take at DatasetUtils.scala:193), which has no missing parents
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_13 stored as values in memory (estimated size 13.2 KiB, free 433.9 MiB)
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_13_piece0 stored as bytes in memory (estimated size 6.2 KiB, free 433.8 MiB)
+26/04/27 02:21:20 INFO BlockManagerInfo: Added broadcast_13_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 6.2 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO SparkContext: Created broadcast 13 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:20 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 10 (MapPartitionsRDD[39] at take at DatasetUtils.scala:193) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:20 INFO TaskSchedulerImpl: Adding task set 10.0 with 1 tasks resource profile 0
+26/04/27 02:21:20 INFO TaskSetManager: Starting task 0.0 in stage 10.0 (TID 12) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:20 INFO BlockManagerInfo: Removed broadcast_11_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO Executor: Running task 0.0 in stage 10.0 (TID 12)
+26/04/27 02:21:20 INFO ShuffleBlockFetcherIterator: Getting 6 (360.0 B) non-empty blocks including 6 (360.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:20 INFO BlockManagerInfo: Removed broadcast_12_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.7 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO BlockManagerInfo: Removed broadcast_9_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO CodeGenerator: Code generated in 48.360677 ms
+26/04/27 02:21:20 INFO Executor: Finished task 0.0 in stage 10.0 (TID 12). 3989 bytes result sent to driver
+26/04/27 02:21:20 INFO TaskSetManager: Finished task 0.0 in stage 10.0 (TID 12) in 81 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:20 INFO TaskSchedulerImpl: Removed TaskSet 10.0, whose tasks have all completed, from pool 
+26/04/27 02:21:20 INFO DAGScheduler: ResultStage 10 (take at DatasetUtils.scala:193) finished in 0.147 s
+26/04/27 02:21:20 INFO DAGScheduler: Job 7 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:20 INFO TaskSchedulerImpl: Killing all running tasks in stage 10: Stage finished
+26/04/27 02:21:20 INFO DAGScheduler: Job 7 finished: take at DatasetUtils.scala:193, took 0.156351 s
+26/04/27 02:21:20 INFO CodeGenerator: Code generated in 49.363123 ms
+26/04/27 02:21:20 INFO DatasetUtils: org.apache.spark.ml.util.DatasetUtils$ inferred 9 classes for labelCol=quality since numClasses was not specified in the column metadata.
+26/04/27 02:21:20 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:20 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_14 stored as values in memory (estimated size 199.9 KiB, free 433.7 MiB)
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_14_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.7 MiB)
+26/04/27 02:21:20 INFO BlockManagerInfo: Added broadcast_14_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO SparkContext: Created broadcast 14 from rdd at RandomForestClassifier.scala:155
+26/04/27 02:21:20 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:20 INFO DAGScheduler: Registering RDD 43 (rdd at RandomForestClassifier.scala:155) as input to shuffle 3
+26/04/27 02:21:20 INFO DAGScheduler: Got map stage job 8 (rdd at RandomForestClassifier.scala:155) with 1 output partitions
+26/04/27 02:21:20 INFO DAGScheduler: Final stage: ShuffleMapStage 11 (rdd at RandomForestClassifier.scala:155)
+26/04/27 02:21:20 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:20 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:20 INFO DAGScheduler: Submitting ShuffleMapStage 11 (MapPartitionsRDD[43] at rdd at RandomForestClassifier.scala:155), which has no missing parents
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_15 stored as values in memory (estimated size 16.2 KiB, free 433.7 MiB)
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_15_piece0 stored as bytes in memory (estimated size 8.0 KiB, free 433.7 MiB)
+26/04/27 02:21:20 INFO BlockManagerInfo: Added broadcast_15_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO SparkContext: Created broadcast 15 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:20 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 11 (MapPartitionsRDD[43] at rdd at RandomForestClassifier.scala:155) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:20 INFO TaskSchedulerImpl: Adding task set 11.0 with 1 tasks resource profile 0
+26/04/27 02:21:20 INFO TaskSetManager: Starting task 0.0 in stage 11.0 (TID 13) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9809 bytes) 
+26/04/27 02:21:20 INFO Executor: Running task 0.0 in stage 11.0 (TID 13)
+26/04/27 02:21:20 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/TrainingDataset.csv, range: 0-68804, partition values: [empty row]
+26/04/27 02:21:20 INFO Executor: Finished task 0.0 in stage 11.0 (TID 13). 1737 bytes result sent to driver
+26/04/27 02:21:20 INFO TaskSetManager: Finished task 0.0 in stage 11.0 (TID 13) in 58 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:20 INFO TaskSchedulerImpl: Removed TaskSet 11.0, whose tasks have all completed, from pool 
+26/04/27 02:21:20 INFO DAGScheduler: ShuffleMapStage 11 (rdd at RandomForestClassifier.scala:155) finished in 0.071 s
+26/04/27 02:21:20 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:20 INFO DAGScheduler: running: Set()
+26/04/27 02:21:20 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:20 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:20 INFO CodeGenerator: Code generated in 71.082606 ms
+26/04/27 02:21:20 INFO Instrumentation: [c1a64ad0] {"seed":42,"featuresCol":"features","maxDepth":5,"labelCol":"quality","numTrees":10}
+26/04/27 02:21:20 INFO SparkContext: Starting job: take at DecisionTreeMetadata.scala:119
+26/04/27 02:21:20 INFO DAGScheduler: Got job 9 (take at DecisionTreeMetadata.scala:119) with 1 output partitions
+26/04/27 02:21:20 INFO DAGScheduler: Final stage: ResultStage 13 (take at DecisionTreeMetadata.scala:119)
+26/04/27 02:21:20 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 12)
+26/04/27 02:21:20 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:20 INFO DAGScheduler: Submitting ResultStage 13 (MapPartitionsRDD[51] at map at DecisionTreeMetadata.scala:119), which has no missing parents
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_16 stored as values in memory (estimated size 85.0 KiB, free 433.6 MiB)
+26/04/27 02:21:20 INFO MemoryStore: Block broadcast_16_piece0 stored as bytes in memory (estimated size 33.7 KiB, free 433.6 MiB)
+26/04/27 02:21:20 INFO BlockManagerInfo: Added broadcast_16_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 33.7 KiB, free: 434.3 MiB)
+26/04/27 02:21:20 INFO SparkContext: Created broadcast 16 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:20 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 13 (MapPartitionsRDD[51] at map at DecisionTreeMetadata.scala:119) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:20 INFO TaskSchedulerImpl: Adding task set 13.0 with 1 tasks resource profile 0
+26/04/27 02:21:20 INFO TaskSetManager: Starting task 0.0 in stage 13.0 (TID 14) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:20 INFO Executor: Running task 0.0 in stage 13.0 (TID 14)
+26/04/27 02:21:20 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:20 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:21 INFO CodeGenerator: Code generated in 90.415304 ms
+26/04/27 02:21:21 INFO CodeGenerator: Code generated in 15.933754 ms
+26/04/27 02:21:21 INFO CodeGenerator: Code generated in 16.041309 ms
+26/04/27 02:21:21 INFO CodeGenerator: Code generated in 8.321914 ms
+26/04/27 02:21:21 INFO Executor: Finished task 0.0 in stage 13.0 (TID 14). 3202 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 0.0 in stage 13.0 (TID 14) in 265 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:21 INFO TaskSchedulerImpl: Removed TaskSet 13.0, whose tasks have all completed, from pool 
+26/04/27 02:21:21 INFO DAGScheduler: ResultStage 13 (take at DecisionTreeMetadata.scala:119) finished in 0.279 s
+26/04/27 02:21:21 INFO DAGScheduler: Job 9 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:21 INFO TaskSchedulerImpl: Killing all running tasks in stage 13: Stage finished
+26/04/27 02:21:21 INFO DAGScheduler: Job 9 finished: take at DecisionTreeMetadata.scala:119, took 0.289481 s
+26/04/27 02:21:21 INFO SparkContext: Starting job: aggregate at DecisionTreeMetadata.scala:125
+26/04/27 02:21:21 INFO DAGScheduler: Got job 10 (aggregate at DecisionTreeMetadata.scala:125) with 6 output partitions
+26/04/27 02:21:21 INFO DAGScheduler: Final stage: ResultStage 15 (aggregate at DecisionTreeMetadata.scala:125)
+26/04/27 02:21:21 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 14)
+26/04/27 02:21:21 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:21 INFO DAGScheduler: Submitting ResultStage 15 (MapPartitionsRDD[50] at retag at RandomForest.scala:274), which has no missing parents
+26/04/27 02:21:21 INFO MemoryStore: Block broadcast_17 stored as values in memory (estimated size 85.0 KiB, free 433.5 MiB)
+26/04/27 02:21:21 INFO MemoryStore: Block broadcast_17_piece0 stored as bytes in memory (estimated size 33.8 KiB, free 433.4 MiB)
+26/04/27 02:21:21 INFO BlockManagerInfo: Added broadcast_17_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 33.8 KiB, free: 434.2 MiB)
+26/04/27 02:21:21 INFO SparkContext: Created broadcast 17 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:21 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 15 (MapPartitionsRDD[50] at retag at RandomForest.scala:274) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:21 INFO TaskSchedulerImpl: Adding task set 15.0 with 6 tasks resource profile 0
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 0.0 in stage 15.0 (TID 15) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 1.0 in stage 15.0 (TID 16) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:21 INFO Executor: Running task 0.0 in stage 15.0 (TID 15)
+26/04/27 02:21:21 INFO Executor: Running task 1.0 in stage 15.0 (TID 16)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:21 INFO Executor: Finished task 1.0 in stage 15.0 (TID 16). 4091 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 2.0 in stage 15.0 (TID 17) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:21 INFO Executor: Finished task 0.0 in stage 15.0 (TID 15). 4134 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 1.0 in stage 15.0 (TID 16) in 160 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:21 INFO Executor: Running task 2.0 in stage 15.0 (TID 17)
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 3.0 in stage 15.0 (TID 18) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 0.0 in stage 15.0 (TID 15) in 164 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:21 INFO Executor: Running task 3.0 in stage 15.0 (TID 18)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:21 INFO BlockManagerInfo: Removed broadcast_16_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 33.7 KiB, free: 434.3 MiB)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:21 INFO BlockManagerInfo: Removed broadcast_13_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 6.2 KiB, free: 434.3 MiB)
+26/04/27 02:21:21 INFO Executor: Finished task 3.0 in stage 15.0 (TID 18). 4091 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 4.0 in stage 15.0 (TID 19) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:21 INFO Executor: Running task 4.0 in stage 15.0 (TID 19)
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 3.0 in stage 15.0 (TID 18) in 110 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:21 INFO BlockManagerInfo: Removed broadcast_10_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:21 INFO Executor: Finished task 2.0 in stage 15.0 (TID 17). 4048 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 5.0 in stage 15.0 (TID 20) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 2.0 in stage 15.0 (TID 17) in 145 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:21 INFO Executor: Running task 5.0 in stage 15.0 (TID 20)
+26/04/27 02:21:21 INFO BlockManagerInfo: Removed broadcast_15_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:21 INFO Executor: Finished task 4.0 in stage 15.0 (TID 19). 4048 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 4.0 in stage 15.0 (TID 19) in 130 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:21 INFO Executor: Finished task 5.0 in stage 15.0 (TID 20). 4048 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 5.0 in stage 15.0 (TID 20) in 104 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:21 INFO TaskSchedulerImpl: Removed TaskSet 15.0, whose tasks have all completed, from pool 
+26/04/27 02:21:21 INFO DAGScheduler: ResultStage 15 (aggregate at DecisionTreeMetadata.scala:125) finished in 0.419 s
+26/04/27 02:21:21 INFO DAGScheduler: Job 10 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:21 INFO TaskSchedulerImpl: Killing all running tasks in stage 15: Stage finished
+26/04/27 02:21:21 INFO DAGScheduler: Job 10 finished: aggregate at DecisionTreeMetadata.scala:125, took 0.430371 s
+26/04/27 02:21:21 INFO SparkContext: Starting job: collectAsMap at RandomForest.scala:1054
+26/04/27 02:21:21 INFO DAGScheduler: Registering RDD 53 (flatMap at RandomForest.scala:1039) as input to shuffle 4
+26/04/27 02:21:21 INFO DAGScheduler: Got job 11 (collectAsMap at RandomForest.scala:1054) with 6 output partitions
+26/04/27 02:21:21 INFO DAGScheduler: Final stage: ResultStage 18 (collectAsMap at RandomForest.scala:1054)
+26/04/27 02:21:21 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 17)
+26/04/27 02:21:21 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 17)
+26/04/27 02:21:21 INFO DAGScheduler: Submitting ShuffleMapStage 17 (MapPartitionsRDD[53] at flatMap at RandomForest.scala:1039), which has no missing parents
+26/04/27 02:21:21 INFO MemoryStore: Block broadcast_18 stored as values in memory (estimated size 88.4 KiB, free 433.7 MiB)
+26/04/27 02:21:21 INFO MemoryStore: Block broadcast_18_piece0 stored as bytes in memory (estimated size 34.9 KiB, free 433.7 MiB)
+26/04/27 02:21:21 INFO BlockManagerInfo: Added broadcast_18_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.9 KiB, free: 434.3 MiB)
+26/04/27 02:21:21 INFO SparkContext: Created broadcast 18 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:21 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 17 (MapPartitionsRDD[53] at flatMap at RandomForest.scala:1039) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:21 INFO TaskSchedulerImpl: Adding task set 17.0 with 6 tasks resource profile 0
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 0.0 in stage 17.0 (TID 21) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 1.0 in stage 17.0 (TID 22) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:21 INFO Executor: Running task 1.0 in stage 17.0 (TID 22)
+26/04/27 02:21:21 INFO Executor: Running task 0.0 in stage 17.0 (TID 21)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:21 INFO Executor: Finished task 0.0 in stage 17.0 (TID 21). 4292 bytes result sent to driver
+26/04/27 02:21:21 INFO Executor: Finished task 1.0 in stage 17.0 (TID 22). 4292 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 2.0 in stage 17.0 (TID 23) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:21 INFO Executor: Running task 2.0 in stage 17.0 (TID 23)
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 3.0 in stage 17.0 (TID 24) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 1.0 in stage 17.0 (TID 22) in 187 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 0.0 in stage 17.0 (TID 21) in 187 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:21 INFO Executor: Running task 3.0 in stage 17.0 (TID 24)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:21 INFO Executor: Finished task 3.0 in stage 17.0 (TID 24). 4292 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 4.0 in stage 17.0 (TID 25) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 3.0 in stage 17.0 (TID 24) in 75 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:21 INFO Executor: Running task 4.0 in stage 17.0 (TID 25)
+26/04/27 02:21:21 INFO Executor: Finished task 2.0 in stage 17.0 (TID 23). 4292 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Starting task 5.0 in stage 17.0 (TID 26) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO Executor: Running task 5.0 in stage 17.0 (TID 26)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 2.0 in stage 17.0 (TID 23) in 100 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:21 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:21 INFO Executor: Finished task 4.0 in stage 17.0 (TID 25). 4292 bytes result sent to driver
+26/04/27 02:21:21 INFO TaskSetManager: Finished task 4.0 in stage 17.0 (TID 25) in 74 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:22 INFO Executor: Finished task 5.0 in stage 17.0 (TID 26). 4292 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 5.0 in stage 17.0 (TID 26) in 72 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Removed TaskSet 17.0, whose tasks have all completed, from pool 
+26/04/27 02:21:22 INFO DAGScheduler: ShuffleMapStage 17 (flatMap at RandomForest.scala:1039) finished in 0.372 s
+26/04/27 02:21:22 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:22 INFO DAGScheduler: running: Set()
+26/04/27 02:21:22 INFO DAGScheduler: waiting: Set(ResultStage 18)
+26/04/27 02:21:22 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:22 INFO DAGScheduler: Submitting ResultStage 18 (MapPartitionsRDD[55] at map at RandomForest.scala:1054), which has no missing parents
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_19 stored as values in memory (estimated size 9.8 KiB, free 433.7 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_19_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 433.7 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added broadcast_19_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 4.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:22 INFO SparkContext: Created broadcast 19 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:22 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 18 (MapPartitionsRDD[55] at map at RandomForest.scala:1054) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Adding task set 18.0 with 6 tasks resource profile 0
+26/04/27 02:21:22 INFO BlockManagerInfo: Removed broadcast_17_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 33.8 KiB, free: 434.3 MiB)
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 0.0 in stage 18.0 (TID 27) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 1.0 in stage 18.0 (TID 28) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO Executor: Running task 1.0 in stage 18.0 (TID 28)
+26/04/27 02:21:22 INFO Executor: Running task 0.0 in stage 18.0 (TID 27)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (16.8 KiB) non-empty blocks including 6 (16.8 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (23.4 KiB) non-empty blocks including 6 (23.4 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:22 INFO Executor: Finished task 1.0 in stage 18.0 (TID 28). 3129 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 2.0 in stage 18.0 (TID 29) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO Executor: Finished task 0.0 in stage 18.0 (TID 27). 3172 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 3.0 in stage 18.0 (TID 30) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 1.0 in stage 18.0 (TID 28) in 74 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:22 INFO Executor: Running task 3.0 in stage 18.0 (TID 30)
+26/04/27 02:21:22 INFO Executor: Running task 2.0 in stage 18.0 (TID 29)
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 0.0 in stage 18.0 (TID 27) in 83 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (15.5 KiB) non-empty blocks including 6 (15.5 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (13.4 KiB) non-empty blocks including 6 (13.4 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 6 ms
+26/04/27 02:21:22 INFO Executor: Finished task 2.0 in stage 18.0 (TID 29). 3129 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 4.0 in stage 18.0 (TID 31) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO Executor: Finished task 3.0 in stage 18.0 (TID 30). 3129 bytes result sent to driver
+26/04/27 02:21:22 INFO Executor: Running task 4.0 in stage 18.0 (TID 31)
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 5.0 in stage 18.0 (TID 32) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 2.0 in stage 18.0 (TID 29) in 42 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 3.0 in stage 18.0 (TID 30) in 40 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:22 INFO Executor: Running task 5.0 in stage 18.0 (TID 32)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (14.5 KiB) non-empty blocks including 6 (14.5 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (8.2 KiB) non-empty blocks including 6 (8.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:22 INFO Executor: Finished task 4.0 in stage 18.0 (TID 31). 3129 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 4.0 in stage 18.0 (TID 31) in 48 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:22 INFO Executor: Finished task 5.0 in stage 18.0 (TID 32). 2540 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 5.0 in stage 18.0 (TID 32) in 53 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Removed TaskSet 18.0, whose tasks have all completed, from pool 
+26/04/27 02:21:22 INFO DAGScheduler: ResultStage 18 (collectAsMap at RandomForest.scala:1054) finished in 0.202 s
+26/04/27 02:21:22 INFO DAGScheduler: Job 11 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Killing all running tasks in stage 18: Stage finished
+26/04/27 02:21:22 INFO DAGScheduler: Job 11 finished: collectAsMap at RandomForest.scala:1054, took 0.592573 s
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_20 stored as values in memory (estimated size 9.6 KiB, free 433.8 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_20_piece0 stored as bytes in memory (estimated size 2.4 KiB, free 433.8 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added broadcast_20_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 2.4 KiB, free: 434.3 MiB)
+26/04/27 02:21:22 INFO SparkContext: Created broadcast 20 from broadcast at RandomForest.scala:293
+26/04/27 02:21:22 INFO Instrumentation: [c1a64ad0] {"numFeatures":11}
+26/04/27 02:21:22 INFO Instrumentation: [c1a64ad0] {"numClasses":9}
+26/04/27 02:21:22 INFO Instrumentation: [c1a64ad0] {"numExamples":1279}
+26/04/27 02:21:22 INFO Instrumentation: [c1a64ad0] {"sumOfWeights":1279.0}
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_21 stored as values in memory (estimated size 1160.0 B, free 433.8 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_21_piece0 stored as bytes in memory (estimated size 444.0 B, free 433.8 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added broadcast_21_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 444.0 B, free: 434.3 MiB)
+26/04/27 02:21:22 INFO SparkContext: Created broadcast 21 from broadcast at RandomForest.scala:622
+26/04/27 02:21:22 INFO SparkContext: Starting job: collectAsMap at RandomForest.scala:663
+26/04/27 02:21:22 INFO DAGScheduler: Registering RDD 58 (mapPartitions at RandomForest.scala:644) as input to shuffle 5
+26/04/27 02:21:22 INFO DAGScheduler: Got job 12 (collectAsMap at RandomForest.scala:663) with 6 output partitions
+26/04/27 02:21:22 INFO DAGScheduler: Final stage: ResultStage 21 (collectAsMap at RandomForest.scala:663)
+26/04/27 02:21:22 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 20)
+26/04/27 02:21:22 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 20)
+26/04/27 02:21:22 INFO DAGScheduler: Submitting ShuffleMapStage 20 (MapPartitionsRDD[58] at mapPartitions at RandomForest.scala:644), which has no missing parents
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_22 stored as values in memory (estimated size 91.8 KiB, free 433.7 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_22_piece0 stored as bytes in memory (estimated size 37.4 KiB, free 433.7 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added broadcast_22_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 37.4 KiB, free: 434.3 MiB)
+26/04/27 02:21:22 INFO SparkContext: Created broadcast 22 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:22 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 20 (MapPartitionsRDD[58] at mapPartitions at RandomForest.scala:644) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Adding task set 20.0 with 6 tasks resource profile 0
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 0.0 in stage 20.0 (TID 33) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 1.0 in stage 20.0 (TID 34) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:22 INFO Executor: Running task 0.0 in stage 20.0 (TID 33)
+26/04/27 02:21:22 INFO Executor: Running task 1.0 in stage 20.0 (TID 34)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:22 INFO MemoryStore: Block rdd_57_1 stored as values in memory (estimated size 39.1 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added rdd_57_1 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.1 KiB, free: 434.2 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block rdd_57_0 stored as values in memory (estimated size 39.1 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added rdd_57_0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.1 KiB, free: 434.2 MiB)
+26/04/27 02:21:22 INFO Executor: Finished task 1.0 in stage 20.0 (TID 34). 4378 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 2.0 in stage 20.0 (TID 35) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:22 INFO BlockManagerInfo: Removed broadcast_19_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 4.5 KiB, free: 434.2 MiB)
+26/04/27 02:21:22 INFO Executor: Finished task 0.0 in stage 20.0 (TID 33). 4378 bytes result sent to driver
+26/04/27 02:21:22 INFO Executor: Running task 2.0 in stage 20.0 (TID 35)
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 3.0 in stage 20.0 (TID 36) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 0.0 in stage 20.0 (TID 33) in 249 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:22 INFO Executor: Running task 3.0 in stage 20.0 (TID 36)
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 1.0 in stage 20.0 (TID 34) in 252 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:22 INFO BlockManagerInfo: Removed broadcast_18_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.9 KiB, free: 434.2 MiB)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 1 (10.1 KiB) non-empty blocks including 1 (10.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 6 ms
+26/04/27 02:21:22 INFO MemoryStore: Block rdd_57_3 stored as values in memory (estimated size 39.3 KiB, free 433.7 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block rdd_57_2 stored as values in memory (estimated size 39.1 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added rdd_57_2 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.1 KiB, free: 434.2 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added rdd_57_3 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.3 KiB, free: 434.1 MiB)
+26/04/27 02:21:22 INFO Executor: Finished task 3.0 in stage 20.0 (TID 36). 4292 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 4.0 in stage 20.0 (TID 37) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:22 INFO Executor: Running task 4.0 in stage 20.0 (TID 37)
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 3.0 in stage 20.0 (TID 36) in 170 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:22 INFO Executor: Finished task 2.0 in stage 20.0 (TID 35). 4335 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 5.0 in stage 20.0 (TID 38) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:22 INFO Executor: Running task 5.0 in stage 20.0 (TID 38)
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 2.0 in stage 20.0 (TID 35) in 184 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:22 INFO MemoryStore: Block rdd_57_4 stored as values in memory (estimated size 39.1 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added rdd_57_4 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.1 KiB, free: 434.1 MiB)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 1 (9.2 KiB) non-empty blocks including 1 (9.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:22 INFO Executor: Finished task 4.0 in stage 20.0 (TID 37). 4292 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 4.0 in stage 20.0 (TID 37) in 61 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:22 INFO MemoryStore: Block rdd_57_5 stored as values in memory (estimated size 39.1 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added rdd_57_5 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.1 KiB, free: 434.1 MiB)
+26/04/27 02:21:22 INFO Executor: Finished task 5.0 in stage 20.0 (TID 38). 4292 bytes result sent to driver
+26/04/27 02:21:22 INFO TaskSetManager: Finished task 5.0 in stage 20.0 (TID 38) in 112 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Removed TaskSet 20.0, whose tasks have all completed, from pool 
+26/04/27 02:21:22 INFO DAGScheduler: ShuffleMapStage 20 (mapPartitions at RandomForest.scala:644) finished in 0.551 s
+26/04/27 02:21:22 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:22 INFO DAGScheduler: running: Set()
+26/04/27 02:21:22 INFO DAGScheduler: waiting: Set(ResultStage 21)
+26/04/27 02:21:22 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:22 INFO DAGScheduler: Submitting ResultStage 21 (MapPartitionsRDD[60] at map at RandomForest.scala:663), which has no missing parents
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_23 stored as values in memory (estimated size 7.2 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO MemoryStore: Block broadcast_23_piece0 stored as bytes in memory (estimated size 3.8 KiB, free 433.6 MiB)
+26/04/27 02:21:22 INFO BlockManagerInfo: Added broadcast_23_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 3.8 KiB, free: 434.1 MiB)
+26/04/27 02:21:22 INFO SparkContext: Created broadcast 23 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:22 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 21 (MapPartitionsRDD[60] at map at RandomForest.scala:663) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:22 INFO TaskSchedulerImpl: Adding task set 21.0 with 6 tasks resource profile 0
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 0.0 in stage 21.0 (TID 39) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO TaskSetManager: Starting task 1.0 in stage 21.0 (TID 40) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:22 INFO Executor: Running task 0.0 in stage 21.0 (TID 39)
+26/04/27 02:21:22 INFO Executor: Running task 1.0 in stage 21.0 (TID 40)
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (31.1 KiB) non-empty blocks including 6 (31.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Getting 6 (31.1 KiB) non-empty blocks including 6 (31.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:22 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:23 INFO Executor: Finished task 1.0 in stage 21.0 (TID 40). 3057 bytes result sent to driver
+26/04/27 02:21:23 INFO Executor: Finished task 0.0 in stage 21.0 (TID 39). 3057 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 0.0 in stage 21.0 (TID 39) in 163 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 2.0 in stage 21.0 (TID 41) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 3.0 in stage 21.0 (TID 42) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 2.0 in stage 21.0 (TID 41)
+26/04/27 02:21:23 INFO Executor: Running task 3.0 in stage 21.0 (TID 42)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 1.0 in stage 21.0 (TID 40) in 172 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (31.1 KiB) non-empty blocks including 6 (31.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (31.1 KiB) non-empty blocks including 6 (31.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:23 INFO Executor: Finished task 2.0 in stage 21.0 (TID 41). 3014 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 4.0 in stage 21.0 (TID 43) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 2.0 in stage 21.0 (TID 41) in 49 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:23 INFO Executor: Running task 4.0 in stage 21.0 (TID 43)
+26/04/27 02:21:23 INFO Executor: Finished task 3.0 in stage 21.0 (TID 42). 3014 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 5.0 in stage 21.0 (TID 44) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 5.0 in stage 21.0 (TID 44)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 3.0 in stage 21.0 (TID 42) in 54 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (20.9 KiB) non-empty blocks including 6 (20.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (20.6 KiB) non-empty blocks including 6 (20.6 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 6 ms
+26/04/27 02:21:23 INFO Executor: Finished task 4.0 in stage 21.0 (TID 43). 2658 bytes result sent to driver
+26/04/27 02:21:23 INFO Executor: Finished task 5.0 in stage 21.0 (TID 44). 2658 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 4.0 in stage 21.0 (TID 43) in 33 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 5.0 in stage 21.0 (TID 44) in 31 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Removed TaskSet 21.0, whose tasks have all completed, from pool 
+26/04/27 02:21:23 INFO DAGScheduler: ResultStage 21 (collectAsMap at RandomForest.scala:663) finished in 0.256 s
+26/04/27 02:21:23 INFO DAGScheduler: Job 12 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Killing all running tasks in stage 21: Stage finished
+26/04/27 02:21:23 INFO DAGScheduler: Job 12 finished: collectAsMap at RandomForest.scala:663, took 0.822321 s
+26/04/27 02:21:23 INFO TorrentBroadcast: Destroying Broadcast(21) (from destroy at RandomForest.scala:674)
+26/04/27 02:21:23 INFO BlockManagerInfo: Removed broadcast_21_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 444.0 B, free: 434.1 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_24 stored as values in memory (estimated size 2.2 KiB, free 433.6 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_24_piece0 stored as bytes in memory (estimated size 571.0 B, free 433.6 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Added broadcast_24_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 571.0 B, free: 434.1 MiB)
+26/04/27 02:21:23 INFO SparkContext: Created broadcast 24 from broadcast at RandomForest.scala:622
+26/04/27 02:21:23 INFO BlockManagerInfo: Removed broadcast_22_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 37.4 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Removed broadcast_23_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 3.8 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO SparkContext: Starting job: collectAsMap at RandomForest.scala:663
+26/04/27 02:21:23 INFO DAGScheduler: Registering RDD 61 (mapPartitions at RandomForest.scala:644) as input to shuffle 6
+26/04/27 02:21:23 INFO DAGScheduler: Got job 13 (collectAsMap at RandomForest.scala:663) with 6 output partitions
+26/04/27 02:21:23 INFO DAGScheduler: Final stage: ResultStage 24 (collectAsMap at RandomForest.scala:663)
+26/04/27 02:21:23 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 23)
+26/04/27 02:21:23 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 23)
+26/04/27 02:21:23 INFO DAGScheduler: Submitting ShuffleMapStage 23 (MapPartitionsRDD[61] at mapPartitions at RandomForest.scala:644), which has no missing parents
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_25 stored as values in memory (estimated size 97.1 KiB, free 433.6 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_25_piece0 stored as bytes in memory (estimated size 39.6 KiB, free 433.6 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Added broadcast_25_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 39.6 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO SparkContext: Created broadcast 25 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:23 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 23 (MapPartitionsRDD[61] at mapPartitions at RandomForest.scala:644) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Adding task set 23.0 with 6 tasks resource profile 0
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 0.0 in stage 23.0 (TID 45) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 1.0 in stage 23.0 (TID 46) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 0.0 in stage 23.0 (TID 45)
+26/04/27 02:21:23 INFO Executor: Running task 1.0 in stage 23.0 (TID 46)
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_1 locally
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_0 locally
+26/04/27 02:21:23 INFO Executor: Finished task 1.0 in stage 23.0 (TID 46). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 2.0 in stage 23.0 (TID 47) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 1.0 in stage 23.0 (TID 46) in 54 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:23 INFO Executor: Finished task 0.0 in stage 23.0 (TID 45). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO Executor: Running task 2.0 in stage 23.0 (TID 47)
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 3.0 in stage 23.0 (TID 48) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 0.0 in stage 23.0 (TID 45) in 62 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:23 INFO Executor: Running task 3.0 in stage 23.0 (TID 48)
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_3 locally
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_2 locally
+26/04/27 02:21:23 INFO Executor: Finished task 2.0 in stage 23.0 (TID 47). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 4.0 in stage 23.0 (TID 49) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 4.0 in stage 23.0 (TID 49)
+26/04/27 02:21:23 INFO Executor: Finished task 3.0 in stage 23.0 (TID 48). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 5.0 in stage 23.0 (TID 50) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 5.0 in stage 23.0 (TID 50)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 2.0 in stage 23.0 (TID 47) in 71 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 3.0 in stage 23.0 (TID 48) in 67 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_4 locally
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_5 locally
+26/04/27 02:21:23 INFO Executor: Finished task 4.0 in stage 23.0 (TID 49). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 4.0 in stage 23.0 (TID 49) in 42 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:23 INFO Executor: Finished task 5.0 in stage 23.0 (TID 50). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 5.0 in stage 23.0 (TID 50) in 44 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Removed TaskSet 23.0, whose tasks have all completed, from pool 
+26/04/27 02:21:23 INFO DAGScheduler: ShuffleMapStage 23 (mapPartitions at RandomForest.scala:644) finished in 0.189 s
+26/04/27 02:21:23 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:23 INFO DAGScheduler: running: Set()
+26/04/27 02:21:23 INFO DAGScheduler: waiting: Set(ResultStage 24)
+26/04/27 02:21:23 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:23 INFO DAGScheduler: Submitting ResultStage 24 (MapPartitionsRDD[63] at map at RandomForest.scala:663), which has no missing parents
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_26 stored as values in memory (estimated size 10.1 KiB, free 433.6 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_26_piece0 stored as bytes in memory (estimated size 4.9 KiB, free 433.6 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Added broadcast_26_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 4.9 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO SparkContext: Created broadcast 26 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:23 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 24 (MapPartitionsRDD[63] at map at RandomForest.scala:663) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Adding task set 24.0 with 6 tasks resource profile 0
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 0.0 in stage 24.0 (TID 51) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 1.0 in stage 24.0 (TID 52) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 0.0 in stage 24.0 (TID 51)
+26/04/27 02:21:23 INFO Executor: Running task 1.0 in stage 24.0 (TID 52)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (38.3 KiB) non-empty blocks including 6 (38.3 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (45.6 KiB) non-empty blocks including 6 (45.6 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:23 INFO Executor: Finished task 0.0 in stage 24.0 (TID 51). 3761 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 2.0 in stage 24.0 (TID 53) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 2.0 in stage 24.0 (TID 53)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 0.0 in stage 24.0 (TID 51) in 31 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:23 INFO Executor: Finished task 1.0 in stage 24.0 (TID 52). 3703 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 3.0 in stage 24.0 (TID 54) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 3.0 in stage 24.0 (TID 54)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 1.0 in stage 24.0 (TID 52) in 32 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (38.3 KiB) non-empty blocks including 6 (38.3 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (31.7 KiB) non-empty blocks including 6 (31.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO Executor: Finished task 2.0 in stage 24.0 (TID 53). 3451 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 4.0 in stage 24.0 (TID 55) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 4.0 in stage 24.0 (TID 55)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 2.0 in stage 24.0 (TID 53) in 43 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:23 INFO Executor: Finished task 3.0 in stage 24.0 (TID 54). 3451 bytes result sent to driver
+26/04/27 02:21:23 INFO BlockManagerInfo: Removed broadcast_25_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 39.6 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 5.0 in stage 24.0 (TID 56) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 3.0 in stage 24.0 (TID 54) in 51 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:23 INFO Executor: Running task 5.0 in stage 24.0 (TID 56)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (31.6 KiB) non-empty blocks including 6 (31.6 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (36.5 KiB) non-empty blocks including 6 (36.5 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:23 INFO Executor: Finished task 4.0 in stage 24.0 (TID 55). 3365 bytes result sent to driver
+26/04/27 02:21:23 INFO Executor: Finished task 5.0 in stage 24.0 (TID 56). 3365 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 4.0 in stage 24.0 (TID 55) in 55 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 5.0 in stage 24.0 (TID 56) in 48 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Removed TaskSet 24.0, whose tasks have all completed, from pool 
+26/04/27 02:21:23 INFO DAGScheduler: ResultStage 24 (collectAsMap at RandomForest.scala:663) finished in 0.141 s
+26/04/27 02:21:23 INFO DAGScheduler: Job 13 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Killing all running tasks in stage 24: Stage finished
+26/04/27 02:21:23 INFO DAGScheduler: Job 13 finished: collectAsMap at RandomForest.scala:663, took 0.348425 s
+26/04/27 02:21:23 INFO TorrentBroadcast: Destroying Broadcast(24) (from destroy at RandomForest.scala:674)
+26/04/27 02:21:23 INFO BlockManagerInfo: Removed broadcast_24_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 571.0 B, free: 434.1 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_27 stored as values in memory (estimated size 4.8 KiB, free 433.7 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_27_piece0 stored as bytes in memory (estimated size 869.0 B, free 433.7 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Added broadcast_27_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 869.0 B, free: 434.1 MiB)
+26/04/27 02:21:23 INFO SparkContext: Created broadcast 27 from broadcast at RandomForest.scala:622
+26/04/27 02:21:23 INFO SparkContext: Starting job: collectAsMap at RandomForest.scala:663
+26/04/27 02:21:23 INFO DAGScheduler: Registering RDD 64 (mapPartitions at RandomForest.scala:644) as input to shuffle 7
+26/04/27 02:21:23 INFO DAGScheduler: Got job 14 (collectAsMap at RandomForest.scala:663) with 6 output partitions
+26/04/27 02:21:23 INFO DAGScheduler: Final stage: ResultStage 27 (collectAsMap at RandomForest.scala:663)
+26/04/27 02:21:23 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 26)
+26/04/27 02:21:23 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 26)
+26/04/27 02:21:23 INFO DAGScheduler: Submitting ShuffleMapStage 26 (MapPartitionsRDD[64] at mapPartitions at RandomForest.scala:644), which has no missing parents
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_28 stored as values in memory (estimated size 106.1 KiB, free 433.6 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_28_piece0 stored as bytes in memory (estimated size 42.4 KiB, free 433.5 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Added broadcast_28_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 42.4 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO SparkContext: Created broadcast 28 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:23 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 26 (MapPartitionsRDD[64] at mapPartitions at RandomForest.scala:644) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Adding task set 26.0 with 6 tasks resource profile 0
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 0.0 in stage 26.0 (TID 57) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 1.0 in stage 26.0 (TID 58) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 0.0 in stage 26.0 (TID 57)
+26/04/27 02:21:23 INFO Executor: Running task 1.0 in stage 26.0 (TID 58)
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_1 locally
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_0 locally
+26/04/27 02:21:23 INFO Executor: Finished task 1.0 in stage 26.0 (TID 58). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 2.0 in stage 26.0 (TID 59) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 2.0 in stage 26.0 (TID 59)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 1.0 in stage 26.0 (TID 58) in 81 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:23 INFO Executor: Finished task 0.0 in stage 26.0 (TID 57). 3690 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 3.0 in stage 26.0 (TID 60) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 3.0 in stage 26.0 (TID 60)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 0.0 in stage 26.0 (TID 57) in 87 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_2 locally
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_3 locally
+26/04/27 02:21:23 INFO Executor: Finished task 2.0 in stage 26.0 (TID 59). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO Executor: Finished task 3.0 in stage 26.0 (TID 60). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 4.0 in stage 26.0 (TID 61) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 4.0 in stage 26.0 (TID 61)
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 5.0 in stage 26.0 (TID 62) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 2.0 in stage 26.0 (TID 59) in 62 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 3.0 in stage 26.0 (TID 60) in 55 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:23 INFO Executor: Running task 5.0 in stage 26.0 (TID 62)
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_4 locally
+26/04/27 02:21:23 INFO BlockManager: Found block rdd_57_5 locally
+26/04/27 02:21:23 INFO Executor: Finished task 5.0 in stage 26.0 (TID 62). 3647 bytes result sent to driver
+26/04/27 02:21:23 INFO Executor: Finished task 4.0 in stage 26.0 (TID 61). 3690 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 5.0 in stage 26.0 (TID 62) in 42 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 4.0 in stage 26.0 (TID 61) in 44 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Removed TaskSet 26.0, whose tasks have all completed, from pool 
+26/04/27 02:21:23 INFO DAGScheduler: ShuffleMapStage 26 (mapPartitions at RandomForest.scala:644) finished in 0.204 s
+26/04/27 02:21:23 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:23 INFO DAGScheduler: running: Set()
+26/04/27 02:21:23 INFO DAGScheduler: waiting: Set(ResultStage 27)
+26/04/27 02:21:23 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:23 INFO DAGScheduler: Submitting ResultStage 27 (MapPartitionsRDD[66] at map at RandomForest.scala:663), which has no missing parents
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_29 stored as values in memory (estimated size 13.0 KiB, free 433.5 MiB)
+26/04/27 02:21:23 INFO MemoryStore: Block broadcast_29_piece0 stored as bytes in memory (estimated size 5.6 KiB, free 433.5 MiB)
+26/04/27 02:21:23 INFO BlockManagerInfo: Added broadcast_29_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 5.6 KiB, free: 434.0 MiB)
+26/04/27 02:21:23 INFO SparkContext: Created broadcast 29 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:23 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 27 (MapPartitionsRDD[66] at map at RandomForest.scala:663) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:23 INFO TaskSchedulerImpl: Adding task set 27.0 with 6 tasks resource profile 0
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 0.0 in stage 27.0 (TID 63) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 1.0 in stage 27.0 (TID 64) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO Executor: Running task 0.0 in stage 27.0 (TID 63)
+26/04/27 02:21:23 INFO Executor: Running task 1.0 in stage 27.0 (TID 64)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (56.1 KiB) non-empty blocks including 6 (56.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO BlockManagerInfo: Removed broadcast_26_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 4.9 KiB, free: 434.1 MiB)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (57.0 KiB) non-empty blocks including 6 (57.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO Executor: Finished task 1.0 in stage 27.0 (TID 64). 4776 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 2.0 in stage 27.0 (TID 65) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 1.0 in stage 27.0 (TID 64) in 63 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:23 INFO Executor: Running task 2.0 in stage 27.0 (TID 65)
+26/04/27 02:21:23 INFO Executor: Finished task 0.0 in stage 27.0 (TID 63). 4776 bytes result sent to driver
+26/04/27 02:21:23 INFO TaskSetManager: Starting task 3.0 in stage 27.0 (TID 66) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:23 INFO TaskSetManager: Finished task 0.0 in stage 27.0 (TID 63) in 67 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:23 INFO Executor: Running task 3.0 in stage 27.0 (TID 66)
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (51.8 KiB) non-empty blocks including 6 (51.8 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Getting 6 (42.1 KiB) non-empty blocks including 6 (42.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:23 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 5 ms
+26/04/27 02:21:24 INFO Executor: Finished task 2.0 in stage 27.0 (TID 65). 4776 bytes result sent to driver
+26/04/27 02:21:24 INFO Executor: Finished task 3.0 in stage 27.0 (TID 66). 4776 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 4.0 in stage 27.0 (TID 67) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 5.0 in stage 27.0 (TID 68) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 4.0 in stage 27.0 (TID 67)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 3.0 in stage 27.0 (TID 66) in 53 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 2.0 in stage 27.0 (TID 65) in 58 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:24 INFO Executor: Running task 5.0 in stage 27.0 (TID 68)
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (41.5 KiB) non-empty blocks including 6 (41.5 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (34.2 KiB) non-empty blocks including 6 (34.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:24 INFO Executor: Finished task 5.0 in stage 27.0 (TID 68). 4423 bytes result sent to driver
+26/04/27 02:21:24 INFO Executor: Finished task 4.0 in stage 27.0 (TID 67). 4423 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 5.0 in stage 27.0 (TID 68) in 51 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 4.0 in stage 27.0 (TID 67) in 54 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Removed TaskSet 27.0, whose tasks have all completed, from pool 
+26/04/27 02:21:24 INFO DAGScheduler: ResultStage 27 (collectAsMap at RandomForest.scala:663) finished in 0.204 s
+26/04/27 02:21:24 INFO DAGScheduler: Job 14 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Killing all running tasks in stage 27: Stage finished
+26/04/27 02:21:24 INFO DAGScheduler: Job 14 finished: collectAsMap at RandomForest.scala:663, took 0.418362 s
+26/04/27 02:21:24 INFO TorrentBroadcast: Destroying Broadcast(27) (from destroy at RandomForest.scala:674)
+26/04/27 02:21:24 INFO BlockManagerInfo: Removed broadcast_27_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 869.0 B, free: 434.1 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_30 stored as values in memory (estimated size 9.4 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_30_piece0 stored as bytes in memory (estimated size 1435.0 B, free 433.5 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Added broadcast_30_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 1435.0 B, free: 434.1 MiB)
+26/04/27 02:21:24 INFO SparkContext: Created broadcast 30 from broadcast at RandomForest.scala:622
+26/04/27 02:21:24 INFO SparkContext: Starting job: collectAsMap at RandomForest.scala:663
+26/04/27 02:21:24 INFO DAGScheduler: Registering RDD 67 (mapPartitions at RandomForest.scala:644) as input to shuffle 8
+26/04/27 02:21:24 INFO DAGScheduler: Got job 15 (collectAsMap at RandomForest.scala:663) with 6 output partitions
+26/04/27 02:21:24 INFO DAGScheduler: Final stage: ResultStage 30 (collectAsMap at RandomForest.scala:663)
+26/04/27 02:21:24 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 29)
+26/04/27 02:21:24 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 29)
+26/04/27 02:21:24 INFO DAGScheduler: Submitting ShuffleMapStage 29 (MapPartitionsRDD[67] at mapPartitions at RandomForest.scala:644), which has no missing parents
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_31 stored as values in memory (estimated size 124.0 KiB, free 433.4 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_31_piece0 stored as bytes in memory (estimated size 47.5 KiB, free 433.4 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Added broadcast_31_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 47.5 KiB, free: 434.0 MiB)
+26/04/27 02:21:24 INFO SparkContext: Created broadcast 31 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:24 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 29 (MapPartitionsRDD[67] at mapPartitions at RandomForest.scala:644) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Adding task set 29.0 with 6 tasks resource profile 0
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 0.0 in stage 29.0 (TID 69) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 1.0 in stage 29.0 (TID 70) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 0.0 in stage 29.0 (TID 69)
+26/04/27 02:21:24 INFO Executor: Running task 1.0 in stage 29.0 (TID 70)
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_1 locally
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_0 locally
+26/04/27 02:21:24 INFO Executor: Finished task 1.0 in stage 29.0 (TID 70). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 2.0 in stage 29.0 (TID 71) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Finished task 0.0 in stage 29.0 (TID 69). 3733 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 1.0 in stage 29.0 (TID 70) in 66 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:24 INFO Executor: Running task 2.0 in stage 29.0 (TID 71)
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 3.0 in stage 29.0 (TID 72) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 3.0 in stage 29.0 (TID 72)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 0.0 in stage 29.0 (TID 69) in 71 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:24 INFO BlockManagerInfo: Removed broadcast_28_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 42.4 KiB, free: 434.0 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Removed broadcast_29_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 5.6 KiB, free: 434.1 MiB)
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_2 locally
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_3 locally
+26/04/27 02:21:24 INFO Executor: Finished task 3.0 in stage 29.0 (TID 72). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO Executor: Finished task 2.0 in stage 29.0 (TID 71). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 4.0 in stage 29.0 (TID 73) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 4.0 in stage 29.0 (TID 73)
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 5.0 in stage 29.0 (TID 74) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 5.0 in stage 29.0 (TID 74)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 2.0 in stage 29.0 (TID 71) in 83 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 3.0 in stage 29.0 (TID 72) in 78 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_5 locally
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_4 locally
+26/04/27 02:21:24 INFO Executor: Finished task 4.0 in stage 29.0 (TID 73). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO Executor: Finished task 5.0 in stage 29.0 (TID 74). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 4.0 in stage 29.0 (TID 73) in 64 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 5.0 in stage 29.0 (TID 74) in 64 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Removed TaskSet 29.0, whose tasks have all completed, from pool 
+26/04/27 02:21:24 INFO DAGScheduler: ShuffleMapStage 29 (mapPartitions at RandomForest.scala:644) finished in 0.232 s
+26/04/27 02:21:24 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:24 INFO DAGScheduler: running: Set()
+26/04/27 02:21:24 INFO DAGScheduler: waiting: Set(ResultStage 30)
+26/04/27 02:21:24 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:24 INFO DAGScheduler: Submitting ResultStage 30 (MapPartitionsRDD[69] at map at RandomForest.scala:663), which has no missing parents
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_32 stored as values in memory (estimated size 18.5 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_32_piece0 stored as bytes in memory (estimated size 6.8 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Added broadcast_32_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 6.8 KiB, free: 434.0 MiB)
+26/04/27 02:21:24 INFO SparkContext: Created broadcast 32 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:24 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 30 (MapPartitionsRDD[69] at map at RandomForest.scala:663) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Adding task set 30.0 with 6 tasks resource profile 0
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 0.0 in stage 30.0 (TID 75) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 1.0 in stage 30.0 (TID 76) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 0.0 in stage 30.0 (TID 75)
+26/04/27 02:21:24 INFO Executor: Running task 1.0 in stage 30.0 (TID 76)
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (66.7 KiB) non-empty blocks including 6 (66.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (60.8 KiB) non-empty blocks including 6 (60.8 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:24 INFO Executor: Finished task 0.0 in stage 30.0 (TID 75). 6892 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 2.0 in stage 30.0 (TID 77) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO Executor: Finished task 1.0 in stage 30.0 (TID 76). 6879 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 3.0 in stage 30.0 (TID 78) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 1.0 in stage 30.0 (TID 76) in 105 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:24 INFO Executor: Running task 2.0 in stage 30.0 (TID 77)
+26/04/27 02:21:24 INFO Executor: Running task 3.0 in stage 30.0 (TID 78)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 0.0 in stage 30.0 (TID 75) in 107 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (57.9 KiB) non-empty blocks including 6 (57.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (54.3 KiB) non-empty blocks including 6 (54.3 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:24 INFO Executor: Finished task 3.0 in stage 30.0 (TID 78). 6892 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 4.0 in stage 30.0 (TID 79) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 4.0 in stage 30.0 (TID 79)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 3.0 in stage 30.0 (TID 78) in 35 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (57.9 KiB) non-empty blocks including 6 (57.9 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:24 INFO Executor: Finished task 4.0 in stage 30.0 (TID 79). 6892 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 5.0 in stage 30.0 (TID 80) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 4.0 in stage 30.0 (TID 79) in 30 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:24 INFO Executor: Running task 5.0 in stage 30.0 (TID 80)
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Getting 6 (51.0 KiB) non-empty blocks including 6 (51.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:24 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:24 INFO Executor: Finished task 2.0 in stage 30.0 (TID 77). 6892 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 2.0 in stage 30.0 (TID 77) in 77 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:24 INFO Executor: Finished task 5.0 in stage 30.0 (TID 80). 6892 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 5.0 in stage 30.0 (TID 80) in 37 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Removed TaskSet 30.0, whose tasks have all completed, from pool 
+26/04/27 02:21:24 INFO DAGScheduler: ResultStage 30 (collectAsMap at RandomForest.scala:663) finished in 0.214 s
+26/04/27 02:21:24 INFO DAGScheduler: Job 15 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Killing all running tasks in stage 30: Stage finished
+26/04/27 02:21:24 INFO DAGScheduler: Job 15 finished: collectAsMap at RandomForest.scala:663, took 0.457661 s
+26/04/27 02:21:24 INFO TorrentBroadcast: Destroying Broadcast(30) (from destroy at RandomForest.scala:674)
+26/04/27 02:21:24 INFO BlockManagerInfo: Removed broadcast_30_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 1435.0 B, free: 434.0 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_33 stored as values in memory (estimated size 16.7 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_33_piece0 stored as bytes in memory (estimated size 2.3 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Added broadcast_33_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 2.3 KiB, free: 434.0 MiB)
+26/04/27 02:21:24 INFO SparkContext: Created broadcast 33 from broadcast at RandomForest.scala:622
+26/04/27 02:21:24 INFO BlockManagerInfo: Removed broadcast_32_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 6.8 KiB, free: 434.1 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Removed broadcast_31_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 47.5 KiB, free: 434.1 MiB)
+26/04/27 02:21:24 INFO SparkContext: Starting job: collectAsMap at RandomForest.scala:663
+26/04/27 02:21:24 INFO DAGScheduler: Registering RDD 70 (mapPartitions at RandomForest.scala:644) as input to shuffle 9
+26/04/27 02:21:24 INFO DAGScheduler: Got job 16 (collectAsMap at RandomForest.scala:663) with 6 output partitions
+26/04/27 02:21:24 INFO DAGScheduler: Final stage: ResultStage 33 (collectAsMap at RandomForest.scala:663)
+26/04/27 02:21:24 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 32)
+26/04/27 02:21:24 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 32)
+26/04/27 02:21:24 INFO DAGScheduler: Submitting ShuffleMapStage 32 (MapPartitionsRDD[70] at mapPartitions at RandomForest.scala:644), which has no missing parents
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_34 stored as values in memory (estimated size 158.4 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO MemoryStore: Block broadcast_34_piece0 stored as bytes in memory (estimated size 56.7 KiB, free 433.5 MiB)
+26/04/27 02:21:24 INFO BlockManagerInfo: Added broadcast_34_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 56.7 KiB, free: 434.0 MiB)
+26/04/27 02:21:24 INFO SparkContext: Created broadcast 34 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:24 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 32 (MapPartitionsRDD[70] at mapPartitions at RandomForest.scala:644) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:24 INFO TaskSchedulerImpl: Adding task set 32.0 with 6 tasks resource profile 0
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 0.0 in stage 32.0 (TID 81) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 1.0 in stage 32.0 (TID 82) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 0.0 in stage 32.0 (TID 81)
+26/04/27 02:21:24 INFO Executor: Running task 1.0 in stage 32.0 (TID 82)
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_0 locally
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_1 locally
+26/04/27 02:21:24 INFO Executor: Finished task 1.0 in stage 32.0 (TID 82). 3690 bytes result sent to driver
+26/04/27 02:21:24 INFO Executor: Finished task 0.0 in stage 32.0 (TID 81). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 1.0 in stage 32.0 (TID 82) in 74 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 2.0 in stage 32.0 (TID 83) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 2.0 in stage 32.0 (TID 83)
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 3.0 in stage 32.0 (TID 84) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 0.0 in stage 32.0 (TID 81) in 79 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:24 INFO Executor: Running task 3.0 in stage 32.0 (TID 84)
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_2 locally
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_3 locally
+26/04/27 02:21:24 INFO Executor: Finished task 3.0 in stage 32.0 (TID 84). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 4.0 in stage 32.0 (TID 85) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 4.0 in stage 32.0 (TID 85)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 3.0 in stage 32.0 (TID 84) in 60 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:24 INFO Executor: Finished task 2.0 in stage 32.0 (TID 83). 3647 bytes result sent to driver
+26/04/27 02:21:24 INFO TaskSetManager: Starting task 5.0 in stage 32.0 (TID 86) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, PROCESS_LOCAL, 9190 bytes) 
+26/04/27 02:21:24 INFO Executor: Running task 5.0 in stage 32.0 (TID 86)
+26/04/27 02:21:24 INFO TaskSetManager: Finished task 2.0 in stage 32.0 (TID 83) in 67 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_4 locally
+26/04/27 02:21:24 INFO BlockManager: Found block rdd_57_5 locally
+26/04/27 02:21:25 INFO Executor: Finished task 4.0 in stage 32.0 (TID 85). 3647 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 4.0 in stage 32.0 (TID 85) in 44 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:25 INFO Executor: Finished task 5.0 in stage 32.0 (TID 86). 3647 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 5.0 in stage 32.0 (TID 86) in 52 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:25 INFO TaskSchedulerImpl: Removed TaskSet 32.0, whose tasks have all completed, from pool 
+26/04/27 02:21:25 INFO DAGScheduler: ShuffleMapStage 32 (mapPartitions at RandomForest.scala:644) finished in 0.213 s
+26/04/27 02:21:25 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:25 INFO DAGScheduler: running: Set()
+26/04/27 02:21:25 INFO DAGScheduler: waiting: Set(ResultStage 33)
+26/04/27 02:21:25 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:25 INFO DAGScheduler: Submitting ResultStage 33 (MapPartitionsRDD[72] at map at RandomForest.scala:663), which has no missing parents
+26/04/27 02:21:25 INFO MemoryStore: Block broadcast_35 stored as values in memory (estimated size 27.4 KiB, free 433.4 MiB)
+26/04/27 02:21:25 INFO MemoryStore: Block broadcast_35_piece0 stored as bytes in memory (estimated size 8.7 KiB, free 433.4 MiB)
+26/04/27 02:21:25 INFO BlockManagerInfo: Added broadcast_35_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.7 KiB, free: 434.0 MiB)
+26/04/27 02:21:25 INFO SparkContext: Created broadcast 35 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:25 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 33 (MapPartitionsRDD[72] at map at RandomForest.scala:663) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:25 INFO TaskSchedulerImpl: Adding task set 33.0 with 6 tasks resource profile 0
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 0.0 in stage 33.0 (TID 87) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 1.0 in stage 33.0 (TID 88) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:25 INFO Executor: Running task 0.0 in stage 33.0 (TID 87)
+26/04/27 02:21:25 INFO Executor: Running task 1.0 in stage 33.0 (TID 88)
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Getting 6 (72.3 KiB) non-empty blocks including 6 (72.3 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Getting 6 (72.3 KiB) non-empty blocks including 6 (72.3 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:25 INFO Executor: Finished task 1.0 in stage 33.0 (TID 88). 10758 bytes result sent to driver
+26/04/27 02:21:25 INFO Executor: Finished task 0.0 in stage 33.0 (TID 87). 10831 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 2.0 in stage 33.0 (TID 89) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 3.0 in stage 33.0 (TID 90) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 1.0 in stage 33.0 (TID 88) in 95 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:25 INFO Executor: Running task 3.0 in stage 33.0 (TID 90)
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 0.0 in stage 33.0 (TID 87) in 102 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:25 INFO Executor: Running task 2.0 in stage 33.0 (TID 89)
+26/04/27 02:21:25 INFO BlockManagerInfo: Removed broadcast_34_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 56.7 KiB, free: 434.1 MiB)
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Getting 6 (66.7 KiB) non-empty blocks including 6 (66.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Getting 6 (83.4 KiB) non-empty blocks including 6 (83.4 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 2 ms
+26/04/27 02:21:25 INFO Executor: Finished task 3.0 in stage 33.0 (TID 90). 10394 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 4.0 in stage 33.0 (TID 91) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 3.0 in stage 33.0 (TID 90) in 123 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:25 INFO Executor: Running task 4.0 in stage 33.0 (TID 91)
+26/04/27 02:21:25 INFO Executor: Finished task 2.0 in stage 33.0 (TID 89). 10407 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 5.0 in stage 33.0 (TID 92) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:25 INFO Executor: Running task 5.0 in stage 33.0 (TID 92)
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 2.0 in stage 33.0 (TID 89) in 131 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Getting 6 (64.7 KiB) non-empty blocks including 6 (64.7 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Getting 6 (57.0 KiB) non-empty blocks including 6 (57.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:25 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:25 INFO Executor: Finished task 4.0 in stage 33.0 (TID 91). 10407 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 4.0 in stage 33.0 (TID 91) in 74 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:25 INFO Executor: Finished task 5.0 in stage 33.0 (TID 92). 10420 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 5.0 in stage 33.0 (TID 92) in 76 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:25 INFO TaskSchedulerImpl: Removed TaskSet 33.0, whose tasks have all completed, from pool 
+26/04/27 02:21:25 INFO DAGScheduler: ResultStage 33 (collectAsMap at RandomForest.scala:663) finished in 0.305 s
+26/04/27 02:21:25 INFO DAGScheduler: Job 16 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:25 INFO TaskSchedulerImpl: Killing all running tasks in stage 33: Stage finished
+26/04/27 02:21:25 INFO DAGScheduler: Job 16 finished: collectAsMap at RandomForest.scala:663, took 0.530722 s
+26/04/27 02:21:25 INFO TorrentBroadcast: Destroying Broadcast(33) (from destroy at RandomForest.scala:674)
+26/04/27 02:21:25 INFO BlockManagerInfo: Removed broadcast_33_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 2.3 KiB, free: 434.1 MiB)
+26/04/27 02:21:25 INFO RandomForest: Internal timing for DecisionTree:
+26/04/27 02:21:25 INFO RandomForest:   init: 0.003644512
+  total: 3.074853245
+  findBestSplits: 3.044908803
+  chooseSplits: 3.026188335
+26/04/27 02:21:25 INFO MapPartitionsRDD: Removing RDD 57 from persistence list
+26/04/27 02:21:25 INFO BlockManager: Removing RDD 57
+26/04/27 02:21:25 INFO TorrentBroadcast: Destroying Broadcast(20) (from destroy at RandomForest.scala:305)
+26/04/27 02:21:25 INFO BlockManagerInfo: Removed broadcast_20_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 2.4 KiB, free: 434.3 MiB)
+26/04/27 02:21:25 INFO Instrumentation: [c1a64ad0] {"numClasses":9}
+26/04/27 02:21:25 INFO Instrumentation: [c1a64ad0] {"numFeatures":11}
+26/04/27 02:21:25 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:25 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:25 INFO MemoryStore: Block broadcast_36 stored as values in memory (estimated size 199.9 KiB, free 433.7 MiB)
+26/04/27 02:21:25 INFO MemoryStore: Block broadcast_36_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.7 MiB)
+26/04/27 02:21:25 INFO BlockManagerInfo: Added broadcast_36_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:25 INFO SparkContext: Created broadcast 36 from rdd at ClassificationSummary.scala:58
+26/04/27 02:21:25 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:25 INFO DAGScheduler: Registering RDD 76 (rdd at ClassificationSummary.scala:58) as input to shuffle 10
+26/04/27 02:21:25 INFO DAGScheduler: Got map stage job 17 (rdd at ClassificationSummary.scala:58) with 1 output partitions
+26/04/27 02:21:25 INFO DAGScheduler: Final stage: ShuffleMapStage 34 (rdd at ClassificationSummary.scala:58)
+26/04/27 02:21:25 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:25 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:25 INFO DAGScheduler: Submitting ShuffleMapStage 34 (MapPartitionsRDD[76] at rdd at ClassificationSummary.scala:58), which has no missing parents
+26/04/27 02:21:25 INFO MemoryStore: Block broadcast_37 stored as values in memory (estimated size 16.2 KiB, free 433.7 MiB)
+26/04/27 02:21:25 INFO MemoryStore: Block broadcast_37_piece0 stored as bytes in memory (estimated size 8.0 KiB, free 433.7 MiB)
+26/04/27 02:21:25 INFO BlockManagerInfo: Added broadcast_37_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:25 INFO SparkContext: Created broadcast 37 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:25 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 34 (MapPartitionsRDD[76] at rdd at ClassificationSummary.scala:58) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:25 INFO TaskSchedulerImpl: Adding task set 34.0 with 1 tasks resource profile 0
+26/04/27 02:21:25 INFO TaskSetManager: Starting task 0.0 in stage 34.0 (TID 93) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9809 bytes) 
+26/04/27 02:21:25 INFO Executor: Running task 0.0 in stage 34.0 (TID 93)
+26/04/27 02:21:25 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/TrainingDataset.csv, range: 0-68804, partition values: [empty row]
+26/04/27 02:21:25 INFO Executor: Finished task 0.0 in stage 34.0 (TID 93). 1737 bytes result sent to driver
+26/04/27 02:21:25 INFO TaskSetManager: Finished task 0.0 in stage 34.0 (TID 93) in 47 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:25 INFO TaskSchedulerImpl: Removed TaskSet 34.0, whose tasks have all completed, from pool 
+26/04/27 02:21:25 INFO DAGScheduler: ShuffleMapStage 34 (rdd at ClassificationSummary.scala:58) finished in 0.056 s
+26/04/27 02:21:25 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:25 INFO DAGScheduler: running: Set()
+26/04/27 02:21:25 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:25 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:25 INFO CodeGenerator: Code generated in 26.455839 ms
+26/04/27 02:21:25 INFO Instrumentation: [c1a64ad0] training finished
+26/04/27 02:21:25 INFO BlockManager: Removing RDD 57
+26/04/27 02:21:25 INFO BlockManagerInfo: Removed broadcast_37_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:25 INFO BlockManagerInfo: Removed broadcast_35_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.7 KiB, free: 434.3 MiB)
+26/04/27 02:21:26 INFO FileSourceStrategy: Pushed Filters: 
+26/04/27 02:21:26 INFO FileSourceStrategy: Post-Scan Filters: 
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_38 stored as values in memory (estimated size 199.9 KiB, free 433.5 MiB)
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_38_piece0 stored as bytes in memory (estimated size 34.5 KiB, free 433.5 MiB)
+26/04/27 02:21:26 INFO BlockManagerInfo: Added broadcast_38_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:26 INFO SparkContext: Created broadcast 38 from rdd at MulticlassClassificationEvaluator.scala:191
+26/04/27 02:21:26 INFO FileSourceScanExec: Planning scan with bin packing, max size: 4194304 bytes, open cost is considered as scanning 4194304 bytes.
+26/04/27 02:21:26 INFO DAGScheduler: Registering RDD 86 (rdd at MulticlassClassificationEvaluator.scala:191) as input to shuffle 11
+26/04/27 02:21:26 INFO DAGScheduler: Got map stage job 18 (rdd at MulticlassClassificationEvaluator.scala:191) with 1 output partitions
+26/04/27 02:21:26 INFO DAGScheduler: Final stage: ShuffleMapStage 35 (rdd at MulticlassClassificationEvaluator.scala:191)
+26/04/27 02:21:26 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:26 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:26 INFO DAGScheduler: Submitting ShuffleMapStage 35 (MapPartitionsRDD[86] at rdd at MulticlassClassificationEvaluator.scala:191), which has no missing parents
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_39 stored as values in memory (estimated size 16.2 KiB, free 433.5 MiB)
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_39_piece0 stored as bytes in memory (estimated size 8.0 KiB, free 433.5 MiB)
+26/04/27 02:21:26 INFO BlockManagerInfo: Added broadcast_39_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 8.0 KiB, free: 434.3 MiB)
+26/04/27 02:21:26 INFO SparkContext: Created broadcast 39 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:26 INFO DAGScheduler: Submitting 1 missing tasks from ShuffleMapStage 35 (MapPartitionsRDD[86] at rdd at MulticlassClassificationEvaluator.scala:191) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Adding task set 35.0 with 1 tasks resource profile 0
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 0.0 in stage 35.0 (TID 94) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9811 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 0.0 in stage 35.0 (TID 94)
+26/04/27 02:21:26 INFO FileScanRDD: Reading File path: file:///home/ubuntu/WineQualitySpark/ValidationDataset.csv, range: 0-8760, partition values: [empty row]
+26/04/27 02:21:26 INFO CodeGenerator: Code generated in 18.511723 ms
+26/04/27 02:21:26 INFO Executor: Finished task 0.0 in stage 35.0 (TID 94). 1737 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 0.0 in stage 35.0 (TID 94) in 46 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Removed TaskSet 35.0, whose tasks have all completed, from pool 
+26/04/27 02:21:26 INFO DAGScheduler: ShuffleMapStage 35 (rdd at MulticlassClassificationEvaluator.scala:191) finished in 0.055 s
+26/04/27 02:21:26 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:26 INFO DAGScheduler: running: Set()
+26/04/27 02:21:26 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:26 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:26 INFO CodeGenerator: Code generated in 24.080305 ms
+26/04/27 02:21:26 INFO SparkContext: Starting job: collectAsMap at MulticlassMetrics.scala:61
+26/04/27 02:21:26 INFO DAGScheduler: Registering RDD 93 (map at MulticlassMetrics.scala:52) as input to shuffle 12
+26/04/27 02:21:26 INFO DAGScheduler: Got job 19 (collectAsMap at MulticlassMetrics.scala:61) with 6 output partitions
+26/04/27 02:21:26 INFO DAGScheduler: Final stage: ResultStage 38 (collectAsMap at MulticlassMetrics.scala:61)
+26/04/27 02:21:26 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 37)
+26/04/27 02:21:26 INFO DAGScheduler: Missing parents: List(ShuffleMapStage 37)
+26/04/27 02:21:26 INFO DAGScheduler: Submitting ShuffleMapStage 37 (MapPartitionsRDD[93] at map at MulticlassMetrics.scala:52), which has no missing parents
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_40 stored as values in memory (estimated size 174.0 KiB, free 433.3 MiB)
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_40_piece0 stored as bytes in memory (estimated size 63.8 KiB, free 433.2 MiB)
+26/04/27 02:21:26 INFO BlockManagerInfo: Added broadcast_40_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 63.8 KiB, free: 434.2 MiB)
+26/04/27 02:21:26 INFO SparkContext: Created broadcast 40 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:26 INFO DAGScheduler: Submitting 6 missing tasks from ShuffleMapStage 37 (MapPartitionsRDD[93] at map at MulticlassMetrics.scala:52) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Adding task set 37.0 with 6 tasks resource profile 0
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 0.0 in stage 37.0 (TID 95) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 1.0 in stage 37.0 (TID 96) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 1.0 in stage 37.0 (TID 96)
+26/04/27 02:21:26 INFO Executor: Running task 0.0 in stage 37.0 (TID 95)
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 1 (1692.0 B) non-empty blocks including 1 (1692.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 1 (1538.0 B) non-empty blocks including 1 (1538.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 4 ms
+26/04/27 02:21:26 INFO CodeGenerator: Code generated in 33.996889 ms
+26/04/27 02:21:26 INFO CodeGenerator: Code generated in 14.742122 ms
+26/04/27 02:21:26 INFO Executor: Finished task 0.0 in stage 37.0 (TID 95). 4292 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 2.0 in stage 37.0 (TID 97) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:26 INFO Executor: Finished task 1.0 in stage 37.0 (TID 96). 4292 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 3.0 in stage 37.0 (TID 98) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 1.0 in stage 37.0 (TID 96) in 160 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 0.0 in stage 37.0 (TID 95) in 161 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:26 INFO Executor: Running task 3.0 in stage 37.0 (TID 98)
+26/04/27 02:21:26 INFO Executor: Running task 2.0 in stage 37.0 (TID 97)
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 1 (1538.0 B) non-empty blocks including 1 (1538.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 1 (1538.0 B) non-empty blocks including 1 (1538.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO Executor: Finished task 3.0 in stage 37.0 (TID 98). 4292 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 4.0 in stage 37.0 (TID 99) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 3.0 in stage 37.0 (TID 98) in 57 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:26 INFO Executor: Running task 4.0 in stage 37.0 (TID 99)
+26/04/27 02:21:26 INFO Executor: Finished task 2.0 in stage 37.0 (TID 97). 4292 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 5.0 in stage 37.0 (TID 100) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9190 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 5.0 in stage 37.0 (TID 100)
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 2.0 in stage 37.0 (TID 97) in 71 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 1 (1538.0 B) non-empty blocks including 1 (1538.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 1 (1538.0 B) non-empty blocks including 1 (1538.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO Executor: Finished task 5.0 in stage 37.0 (TID 100). 4378 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 5.0 in stage 37.0 (TID 100) in 72 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:26 INFO BlockManagerInfo: Removed broadcast_39_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 8.0 KiB, free: 434.2 MiB)
+26/04/27 02:21:26 INFO Executor: Finished task 4.0 in stage 37.0 (TID 99). 4378 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 4.0 in stage 37.0 (TID 99) in 107 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Removed TaskSet 37.0, whose tasks have all completed, from pool 
+26/04/27 02:21:26 INFO DAGScheduler: ShuffleMapStage 37 (map at MulticlassMetrics.scala:52) finished in 0.351 s
+26/04/27 02:21:26 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:26 INFO DAGScheduler: running: Set()
+26/04/27 02:21:26 INFO DAGScheduler: waiting: Set(ResultStage 38)
+26/04/27 02:21:26 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:26 INFO DAGScheduler: Submitting ResultStage 38 (ShuffledRDD[94] at reduceByKey at MulticlassMetrics.scala:61), which has no missing parents
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_41 stored as values in memory (estimated size 4.7 KiB, free 433.2 MiB)
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_41_piece0 stored as bytes in memory (estimated size 2.8 KiB, free 433.2 MiB)
+26/04/27 02:21:26 INFO BlockManagerInfo: Added broadcast_41_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 2.8 KiB, free: 434.2 MiB)
+26/04/27 02:21:26 INFO SparkContext: Created broadcast 41 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:26 INFO DAGScheduler: Submitting 6 missing tasks from ResultStage 38 (ShuffledRDD[94] at reduceByKey at MulticlassMetrics.scala:61) (first 15 tasks are for partitions Vector(0, 1, 2, 3, 4, 5))
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Adding task set 38.0 with 6 tasks resource profile 0
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 0.0 in stage 38.0 (TID 101) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 1.0 in stage 38.0 (TID 102) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 0.0 in stage 38.0 (TID 101)
+26/04/27 02:21:26 INFO Executor: Running task 1.0 in stage 38.0 (TID 102)
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 6 (1581.0 B) non-empty blocks including 6 (1581.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 6 (1506.0 B) non-empty blocks including 6 (1506.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 3 ms
+26/04/27 02:21:26 INFO Executor: Finished task 0.0 in stage 38.0 (TID 101). 1980 bytes result sent to driver
+26/04/27 02:21:26 INFO Executor: Finished task 1.0 in stage 38.0 (TID 102). 1936 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 2.0 in stage 38.0 (TID 103) (ip-172-31-28-204.ec2.internal, executor driver, partition 2, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 3.0 in stage 38.0 (TID 104) (ip-172-31-28-204.ec2.internal, executor driver, partition 3, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 3.0 in stage 38.0 (TID 104)
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 0.0 in stage 38.0 (TID 101) in 30 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/6)
+26/04/27 02:21:26 INFO Executor: Running task 2.0 in stage 38.0 (TID 103)
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 1.0 in stage 38.0 (TID 102) in 30 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/6)
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 5 (1333.0 B) non-empty blocks including 5 (1333.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 6 (1581.0 B) non-empty blocks including 6 (1581.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO Executor: Finished task 2.0 in stage 38.0 (TID 103). 1980 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 4.0 in stage 38.0 (TID 105) (ip-172-31-28-204.ec2.internal, executor driver, partition 4, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 2.0 in stage 38.0 (TID 103) in 17 ms on ip-172-31-28-204.ec2.internal (executor driver) (3/6)
+26/04/27 02:21:26 INFO Executor: Finished task 3.0 in stage 38.0 (TID 104). 2068 bytes result sent to driver
+26/04/27 02:21:26 INFO Executor: Running task 4.0 in stage 38.0 (TID 105)
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 5.0 in stage 38.0 (TID 106) (ip-172-31-28-204.ec2.internal, executor driver, partition 5, NODE_LOCAL, 9019 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 5.0 in stage 38.0 (TID 106)
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 3.0 in stage 38.0 (TID 104) in 20 ms on ip-172-31-28-204.ec2.internal (executor driver) (4/6)
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 6 (1556.0 B) non-empty blocks including 6 (1556.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Getting 6 (1606.0 B) non-empty blocks including 6 (1606.0 B) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:26 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 1 ms
+26/04/27 02:21:26 INFO Executor: Finished task 5.0 in stage 38.0 (TID 106). 1980 bytes result sent to driver
+26/04/27 02:21:26 INFO Executor: Finished task 4.0 in stage 38.0 (TID 105). 2023 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 4.0 in stage 38.0 (TID 105) in 18 ms on ip-172-31-28-204.ec2.internal (executor driver) (5/6)
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 5.0 in stage 38.0 (TID 106) in 18 ms on ip-172-31-28-204.ec2.internal (executor driver) (6/6)
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Removed TaskSet 38.0, whose tasks have all completed, from pool 
+26/04/27 02:21:26 INFO DAGScheduler: ResultStage 38 (collectAsMap at MulticlassMetrics.scala:61) finished in 0.072 s
+26/04/27 02:21:26 INFO DAGScheduler: Job 19 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 38: Stage finished
+26/04/27 02:21:26 INFO DAGScheduler: Job 19 finished: collectAsMap at MulticlassMetrics.scala:61, took 0.429847 s
+===================================
+F1 Score: 0.49449379062501747
+===================================
+26/04/27 02:21:26 INFO FileSystemOverwrite: Path wine_quality_model already exists. It will be overwritten.
+26/04/27 02:21:26 INFO BlockManagerInfo: Removed broadcast_14_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.2 MiB)
+26/04/27 02:21:26 INFO BlockManagerInfo: Removed broadcast_8_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:26 INFO deprecation: mapred.output.dir is deprecated. Instead, use mapreduce.output.fileoutputformat.outputdir
+26/04/27 02:21:26 INFO HadoopMapRedCommitProtocol: Using output committer class org.apache.hadoop.mapred.FileOutputCommitter
+26/04/27 02:21:26 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:26 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:26 INFO SparkContext: Starting job: runJob at SparkHadoopWriter.scala:83
+26/04/27 02:21:26 INFO DAGScheduler: Got job 20 (runJob at SparkHadoopWriter.scala:83) with 1 output partitions
+26/04/27 02:21:26 INFO DAGScheduler: Final stage: ResultStage 39 (runJob at SparkHadoopWriter.scala:83)
+26/04/27 02:21:26 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:26 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:26 INFO DAGScheduler: Submitting ResultStage 39 (MapPartitionsRDD[96] at saveAsTextFile at ReadWrite.scala:413), which has no missing parents
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_42 stored as values in memory (estimated size 101.3 KiB, free 433.6 MiB)
+26/04/27 02:21:26 INFO MemoryStore: Block broadcast_42_piece0 stored as bytes in memory (estimated size 36.5 KiB, free 433.6 MiB)
+26/04/27 02:21:26 INFO BlockManagerInfo: Added broadcast_42_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 36.5 KiB, free: 434.2 MiB)
+26/04/27 02:21:26 INFO SparkContext: Created broadcast 42 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:26 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 39 (MapPartitionsRDD[96] at saveAsTextFile at ReadWrite.scala:413) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Adding task set 39.0 with 1 tasks resource profile 0
+26/04/27 02:21:26 INFO TaskSetManager: Starting task 0.0 in stage 39.0 (TID 107) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 9949 bytes) 
+26/04/27 02:21:26 INFO Executor: Running task 0.0 in stage 39.0 (TID 107)
+26/04/27 02:21:26 INFO HadoopMapRedCommitProtocol: Using output committer class org.apache.hadoop.mapred.FileOutputCommitter
+26/04/27 02:21:26 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:26 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:26 INFO FileOutputCommitter: Saved output of task 'attempt_20260427022126169042489698664569_0096_m_000000_0' to file:/home/ubuntu/WineQualitySpark/wine_quality_model/metadata/_temporary/0/task_20260427022126169042489698664569_0096_m_000000
+26/04/27 02:21:26 INFO SparkHadoopMapRedUtil: attempt_20260427022126169042489698664569_0096_m_000000_0: Committed. Elapsed time: 1 ms.
+26/04/27 02:21:26 INFO Executor: Finished task 0.0 in stage 39.0 (TID 107). 1170 bytes result sent to driver
+26/04/27 02:21:26 INFO TaskSetManager: Finished task 0.0 in stage 39.0 (TID 107) in 103 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Removed TaskSet 39.0, whose tasks have all completed, from pool 
+26/04/27 02:21:26 INFO DAGScheduler: ResultStage 39 (runJob at SparkHadoopWriter.scala:83) finished in 0.119 s
+26/04/27 02:21:26 INFO DAGScheduler: Job 20 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:26 INFO TaskSchedulerImpl: Killing all running tasks in stage 39: Stage finished
+26/04/27 02:21:26 INFO DAGScheduler: Job 20 finished: runJob at SparkHadoopWriter.scala:83, took 0.123991 s
+26/04/27 02:21:26 INFO SparkHadoopWriter: Start to commit write Job job_20260427022126169042489698664569_0096.
+26/04/27 02:21:26 INFO SparkHadoopWriter: Write Job job_20260427022126169042489698664569_0096 committed. Elapsed time: 25 ms.
+26/04/27 02:21:27 INFO CodeGenerator: Code generated in 10.255327 ms
+26/04/27 02:21:27 INFO DAGScheduler: Registering RDD 99 (parquet at treeModels.scala:483) as input to shuffle 13
+26/04/27 02:21:27 INFO DAGScheduler: Got map stage job 21 (parquet at treeModels.scala:483) with 2 output partitions
+26/04/27 02:21:27 INFO DAGScheduler: Final stage: ShuffleMapStage 40 (parquet at treeModels.scala:483)
+26/04/27 02:21:27 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:27 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:27 INFO DAGScheduler: Submitting ShuffleMapStage 40 (MapPartitionsRDD[99] at parquet at treeModels.scala:483), which has no missing parents
+26/04/27 02:21:27 INFO MemoryStore: Block broadcast_43 stored as values in memory (estimated size 8.3 KiB, free 433.6 MiB)
+26/04/27 02:21:27 INFO MemoryStore: Block broadcast_43_piece0 stored as bytes in memory (estimated size 4.5 KiB, free 433.6 MiB)
+26/04/27 02:21:27 INFO BlockManagerInfo: Added broadcast_43_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 4.5 KiB, free: 434.2 MiB)
+26/04/27 02:21:27 INFO SparkContext: Created broadcast 43 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:27 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 40 (MapPartitionsRDD[99] at parquet at treeModels.scala:483) (first 15 tasks are for partitions Vector(0, 1))
+26/04/27 02:21:27 INFO TaskSchedulerImpl: Adding task set 40.0 with 2 tasks resource profile 0
+26/04/27 02:21:27 INFO BlockManagerInfo: Removed broadcast_38_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 34.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:27 INFO BlockManagerInfo: Removed broadcast_41_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 2.8 KiB, free: 434.3 MiB)
+26/04/27 02:21:27 INFO BlockManagerInfo: Removed broadcast_42_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 36.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:27 INFO TaskSetManager: Starting task 0.0 in stage 40.0 (TID 108) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 12629 bytes) 
+26/04/27 02:21:27 INFO TaskSetManager: Starting task 1.0 in stage 40.0 (TID 109) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, PROCESS_LOCAL, 12629 bytes) 
+26/04/27 02:21:27 INFO Executor: Running task 1.0 in stage 40.0 (TID 109)
+26/04/27 02:21:27 INFO Executor: Running task 0.0 in stage 40.0 (TID 108)
+26/04/27 02:21:27 INFO BlockManagerInfo: Removed broadcast_40_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 63.8 KiB, free: 434.4 MiB)
+26/04/27 02:21:27 INFO Executor: Finished task 0.0 in stage 40.0 (TID 108). 1646 bytes result sent to driver
+26/04/27 02:21:27 INFO TaskSetManager: Finished task 0.0 in stage 40.0 (TID 108) in 23 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/2)
+26/04/27 02:21:27 INFO Executor: Finished task 1.0 in stage 40.0 (TID 109). 1646 bytes result sent to driver
+26/04/27 02:21:27 INFO TaskSetManager: Finished task 1.0 in stage 40.0 (TID 109) in 26 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/2)
+26/04/27 02:21:27 INFO TaskSchedulerImpl: Removed TaskSet 40.0, whose tasks have all completed, from pool 
+26/04/27 02:21:27 INFO DAGScheduler: ShuffleMapStage 40 (parquet at treeModels.scala:483) finished in 0.072 s
+26/04/27 02:21:27 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:27 INFO DAGScheduler: running: Set()
+26/04/27 02:21:27 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:27 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:27 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:27 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:27 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:27 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:27 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:27 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:27 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:27 INFO SparkContext: Starting job: parquet at treeModels.scala:483
+26/04/27 02:21:27 INFO DAGScheduler: Got job 22 (parquet at treeModels.scala:483) with 1 output partitions
+26/04/27 02:21:27 INFO DAGScheduler: Final stage: ResultStage 42 (parquet at treeModels.scala:483)
+26/04/27 02:21:27 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 41)
+26/04/27 02:21:27 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:27 INFO DAGScheduler: Submitting ResultStage 42 (MapPartitionsRDD[101] at parquet at treeModels.scala:483), which has no missing parents
+26/04/27 02:21:27 INFO MemoryStore: Block broadcast_44 stored as values in memory (estimated size 210.3 KiB, free 434.0 MiB)
+26/04/27 02:21:27 INFO MemoryStore: Block broadcast_44_piece0 stored as bytes in memory (estimated size 75.7 KiB, free 433.9 MiB)
+26/04/27 02:21:27 INFO BlockManagerInfo: Added broadcast_44_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 75.7 KiB, free: 434.3 MiB)
+26/04/27 02:21:27 INFO SparkContext: Created broadcast 44 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:27 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 42 (MapPartitionsRDD[101] at parquet at treeModels.scala:483) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:27 INFO TaskSchedulerImpl: Adding task set 42.0 with 1 tasks resource profile 0
+26/04/27 02:21:27 INFO TaskSetManager: Starting task 0.0 in stage 42.0 (TID 110) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:27 INFO Executor: Running task 0.0 in stage 42.0 (TID 110)
+26/04/27 02:21:27 INFO ShuffleBlockFetcherIterator: Getting 2 (2.2 KiB) non-empty blocks including 2 (2.2 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:27 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:27 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:27 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:27 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:27 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:27 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:27 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:27 INFO CodecConfig: Compression: SNAPPY
+26/04/27 02:21:27 INFO CodecConfig: Compression: SNAPPY
+26/04/27 02:21:27 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/04/27 02:21:27 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+{
+  "type" : "struct",
+  "fields" : [ {
+    "name" : "treeID",
+    "type" : "integer",
+    "nullable" : false,
+    "metadata" : { }
+  }, {
+    "name" : "metadata",
+    "type" : "string",
+    "nullable" : true,
+    "metadata" : { }
+  }, {
+    "name" : "weights",
+    "type" : "double",
+    "nullable" : false,
+    "metadata" : { }
+  } ]
+}
+and corresponding Parquet message type:
+message spark_schema {
+  required int32 treeID;
+  optional binary metadata (STRING);
+  required double weights;
+}
+
+       
+26/04/27 02:21:27 INFO CodecPool: Got brand-new compressor [.snappy]
+26/04/27 02:21:28 INFO BlockManagerInfo: Removed broadcast_43_piece0 on ip-172-31-28-204.ec2.internal:40117 in memory (size: 4.5 KiB, free: 434.3 MiB)
+26/04/27 02:21:28 INFO FileOutputCommitter: Saved output of task 'attempt_20260427022127645395076657547912_0042_m_000000_110' to file:/home/ubuntu/WineQualitySpark/wine_quality_model/treesMetadata/_temporary/0/task_20260427022127645395076657547912_0042_m_000000
+26/04/27 02:21:28 INFO SparkHadoopMapRedUtil: attempt_20260427022127645395076657547912_0042_m_000000_110: Committed. Elapsed time: 0 ms.
+26/04/27 02:21:28 INFO Executor: Finished task 0.0 in stage 42.0 (TID 110). 4826 bytes result sent to driver
+26/04/27 02:21:28 INFO TaskSetManager: Finished task 0.0 in stage 42.0 (TID 110) in 781 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Removed TaskSet 42.0, whose tasks have all completed, from pool 
+26/04/27 02:21:28 INFO DAGScheduler: ResultStage 42 (parquet at treeModels.scala:483) finished in 0.812 s
+26/04/27 02:21:28 INFO DAGScheduler: Job 22 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 42: Stage finished
+26/04/27 02:21:28 INFO DAGScheduler: Job 22 finished: parquet at treeModels.scala:483, took 0.817391 s
+26/04/27 02:21:28 INFO FileFormatWriter: Start to commit write Job e4a69417-984d-4d37-adb8-d149bceca98c.
+26/04/27 02:21:28 INFO FileFormatWriter: Write Job e4a69417-984d-4d37-adb8-d149bceca98c committed. Elapsed time: 19 ms.
+26/04/27 02:21:28 INFO FileFormatWriter: Finished processing stats for write job e4a69417-984d-4d37-adb8-d149bceca98c.
+26/04/27 02:21:28 INFO CodeGenerator: Code generated in 43.645344 ms
+26/04/27 02:21:28 INFO DAGScheduler: Registering RDD 106 (parquet at treeModels.scala:491) as input to shuffle 14
+26/04/27 02:21:28 INFO DAGScheduler: Got map stage job 23 (parquet at treeModels.scala:491) with 2 output partitions
+26/04/27 02:21:28 INFO DAGScheduler: Final stage: ShuffleMapStage 43 (parquet at treeModels.scala:491)
+26/04/27 02:21:28 INFO DAGScheduler: Parents of final stage: List()
+26/04/27 02:21:28 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:28 INFO DAGScheduler: Submitting ShuffleMapStage 43 (MapPartitionsRDD[106] at parquet at treeModels.scala:491), which has no missing parents
+26/04/27 02:21:28 INFO MemoryStore: Block broadcast_45 stored as values in memory (estimated size 41.5 KiB, free 433.9 MiB)
+26/04/27 02:21:28 INFO MemoryStore: Block broadcast_45_piece0 stored as bytes in memory (estimated size 12.3 KiB, free 433.8 MiB)
+26/04/27 02:21:28 INFO BlockManagerInfo: Added broadcast_45_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 12.3 KiB, free: 434.3 MiB)
+26/04/27 02:21:28 INFO SparkContext: Created broadcast 45 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:28 INFO DAGScheduler: Submitting 2 missing tasks from ShuffleMapStage 43 (MapPartitionsRDD[106] at parquet at treeModels.scala:491) (first 15 tasks are for partitions Vector(0, 1))
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Adding task set 43.0 with 2 tasks resource profile 0
+26/04/27 02:21:28 INFO TaskSetManager: Starting task 0.0 in stage 43.0 (TID 111) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, PROCESS_LOCAL, 60924 bytes) 
+26/04/27 02:21:28 INFO TaskSetManager: Starting task 1.0 in stage 43.0 (TID 112) (ip-172-31-28-204.ec2.internal, executor driver, partition 1, PROCESS_LOCAL, 57754 bytes) 
+26/04/27 02:21:28 INFO Executor: Running task 1.0 in stage 43.0 (TID 112)
+26/04/27 02:21:28 INFO Executor: Running task 0.0 in stage 43.0 (TID 111)
+26/04/27 02:21:28 INFO CodeGenerator: Code generated in 38.918907 ms
+26/04/27 02:21:28 INFO Executor: Finished task 1.0 in stage 43.0 (TID 112). 1718 bytes result sent to driver
+26/04/27 02:21:28 INFO Executor: Finished task 0.0 in stage 43.0 (TID 111). 1718 bytes result sent to driver
+26/04/27 02:21:28 INFO TaskSetManager: Finished task 1.0 in stage 43.0 (TID 112) in 71 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/2)
+26/04/27 02:21:28 INFO TaskSetManager: Finished task 0.0 in stage 43.0 (TID 111) in 73 ms on ip-172-31-28-204.ec2.internal (executor driver) (2/2)
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Removed TaskSet 43.0, whose tasks have all completed, from pool 
+26/04/27 02:21:28 INFO DAGScheduler: ShuffleMapStage 43 (parquet at treeModels.scala:491) finished in 0.083 s
+26/04/27 02:21:28 INFO DAGScheduler: looking for newly runnable stages
+26/04/27 02:21:28 INFO DAGScheduler: running: Set()
+26/04/27 02:21:28 INFO DAGScheduler: waiting: Set()
+26/04/27 02:21:28 INFO DAGScheduler: failed: Set()
+26/04/27 02:21:28 INFO ParquetUtils: Using default output committer for Parquet: org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:28 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:28 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:28 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:28 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:28 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:28 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:28 INFO SparkContext: Starting job: parquet at treeModels.scala:491
+26/04/27 02:21:28 INFO DAGScheduler: Got job 24 (parquet at treeModels.scala:491) with 1 output partitions
+26/04/27 02:21:28 INFO DAGScheduler: Final stage: ResultStage 45 (parquet at treeModels.scala:491)
+26/04/27 02:21:28 INFO DAGScheduler: Parents of final stage: List(ShuffleMapStage 44)
+26/04/27 02:21:28 INFO DAGScheduler: Missing parents: List()
+26/04/27 02:21:28 INFO DAGScheduler: Submitting ResultStage 45 (MapPartitionsRDD[108] at parquet at treeModels.scala:491), which has no missing parents
+26/04/27 02:21:28 INFO MemoryStore: Block broadcast_46 stored as values in memory (estimated size 212.0 KiB, free 433.6 MiB)
+26/04/27 02:21:28 INFO MemoryStore: Block broadcast_46_piece0 stored as bytes in memory (estimated size 76.3 KiB, free 433.6 MiB)
+26/04/27 02:21:28 INFO BlockManagerInfo: Added broadcast_46_piece0 in memory on ip-172-31-28-204.ec2.internal:40117 (size: 76.3 KiB, free: 434.2 MiB)
+26/04/27 02:21:28 INFO SparkContext: Created broadcast 46 from broadcast at DAGScheduler.scala:1585
+26/04/27 02:21:28 INFO DAGScheduler: Submitting 1 missing tasks from ResultStage 45 (MapPartitionsRDD[108] at parquet at treeModels.scala:491) (first 15 tasks are for partitions Vector(0))
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Adding task set 45.0 with 1 tasks resource profile 0
+26/04/27 02:21:28 INFO TaskSetManager: Starting task 0.0 in stage 45.0 (TID 113) (ip-172-31-28-204.ec2.internal, executor driver, partition 0, NODE_LOCAL, 9201 bytes) 
+26/04/27 02:21:28 INFO Executor: Running task 0.0 in stage 45.0 (TID 113)
+26/04/27 02:21:28 INFO ShuffleBlockFetcherIterator: Getting 2 (31.1 KiB) non-empty blocks including 2 (31.1 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 0 (0.0 B) remote blocks
+26/04/27 02:21:28 INFO ShuffleBlockFetcherIterator: Started 0 remote fetches in 0 ms
+26/04/27 02:21:28 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:28 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:28 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:28 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/04/27 02:21:28 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/04/27 02:21:28 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/04/27 02:21:28 INFO CodecConfig: Compression: SNAPPY
+26/04/27 02:21:28 INFO CodecConfig: Compression: SNAPPY
+26/04/27 02:21:28 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/04/27 02:21:28 INFO ParquetWriteSupport: Initialized Parquet WriteSupport with Catalyst schema:
+{
+  "type" : "struct",
+  "fields" : [ {
+    "name" : "treeID",
+    "type" : "integer",
+    "nullable" : false,
+    "metadata" : { }
+  }, {
+    "name" : "nodeData",
+    "type" : {
+      "type" : "struct",
+      "fields" : [ {
+        "name" : "id",
+        "type" : "integer",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "prediction",
+        "type" : "double",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "impurity",
+        "type" : "double",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "impurityStats",
+        "type" : {
+          "type" : "array",
+          "elementType" : "double",
+          "containsNull" : false
+        },
+        "nullable" : true,
+        "metadata" : { }
+      }, {
+        "name" : "rawCount",
+        "type" : "long",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "gain",
+        "type" : "double",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "leftChild",
+        "type" : "integer",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "rightChild",
+        "type" : "integer",
+        "nullable" : false,
+        "metadata" : { }
+      }, {
+        "name" : "split",
+        "type" : {
+          "type" : "struct",
+          "fields" : [ {
+            "name" : "featureIndex",
+            "type" : "integer",
+            "nullable" : false,
+            "metadata" : { }
+          }, {
+            "name" : "leftCategoriesOrThreshold",
+            "type" : {
+              "type" : "array",
+              "elementType" : "double",
+              "containsNull" : false
+            },
+            "nullable" : true,
+            "metadata" : { }
+          }, {
+            "name" : "numCategories",
+            "type" : "integer",
+            "nullable" : false,
+            "metadata" : { }
+          } ]
+        },
+        "nullable" : true,
+        "metadata" : { }
+      } ]
+    },
+    "nullable" : true,
+    "metadata" : { }
+  } ]
+}
+and corresponding Parquet message type:
+message spark_schema {
+  required int32 treeID;
+  optional group nodeData {
+    required int32 id;
+    required double prediction;
+    required double impurity;
+    optional group impurityStats (LIST) {
+      repeated group list {
+        required double element;
+      }
+    }
+    required int64 rawCount;
+    required double gain;
+    required int32 leftChild;
+    required int32 rightChild;
+    optional group split {
+      required int32 featureIndex;
+      optional group leftCategoriesOrThreshold (LIST) {
+        repeated group list {
+          required double element;
+        }
+      }
+      required int32 numCategories;
+    }
+  }
+}
+
+       
+26/04/27 02:21:28 INFO FileOutputCommitter: Saved output of task 'attempt_202604270221281243574658078310059_0045_m_000000_113' to file:/home/ubuntu/WineQualitySpark/wine_quality_model/data/_temporary/0/task_202604270221281243574658078310059_0045_m_000000
+26/04/27 02:21:28 INFO SparkHadoopMapRedUtil: attempt_202604270221281243574658078310059_0045_m_000000_113: Committed. Elapsed time: 0 ms.
+26/04/27 02:21:28 INFO Executor: Finished task 0.0 in stage 45.0 (TID 113). 4740 bytes result sent to driver
+26/04/27 02:21:28 INFO TaskSetManager: Finished task 0.0 in stage 45.0 (TID 113) in 141 ms on ip-172-31-28-204.ec2.internal (executor driver) (1/1)
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Removed TaskSet 45.0, whose tasks have all completed, from pool 
+26/04/27 02:21:28 INFO DAGScheduler: ResultStage 45 (parquet at treeModels.scala:491) finished in 0.169 s
+26/04/27 02:21:28 INFO DAGScheduler: Job 24 is finished. Cancelling potential speculative or zombie tasks for this job
+26/04/27 02:21:28 INFO TaskSchedulerImpl: Killing all running tasks in stage 45: Stage finished
+26/04/27 02:21:28 INFO DAGScheduler: Job 24 finished: parquet at treeModels.scala:491, took 0.172206 s
+26/04/27 02:21:28 INFO FileFormatWriter: Start to commit write Job c5447937-404d-4803-948b-51835e31ebe6.
+26/04/27 02:21:28 INFO FileFormatWriter: Write Job c5447937-404d-4803-948b-51835e31ebe6 committed. Elapsed time: 11 ms.
+26/04/27 02:21:28 INFO FileFormatWriter: Finished processing stats for write job c5447937-404d-4803-948b-51835e31ebe6.
+26/04/27 02:21:28 INFO SparkContext: SparkContext is stopping with exitCode 0.
+26/04/27 02:21:28 INFO SparkUI: Stopped Spark web UI at http://ip-172-31-28-204.ec2.internal:4040
+26/04/27 02:21:28 INFO MapOutputTrackerMasterEndpoint: MapOutputTrackerMasterEndpoint stopped!
+26/04/27 02:21:28 INFO MemoryStore: MemoryStore cleared
+26/04/27 02:21:28 INFO BlockManager: BlockManager stopped
+26/04/27 02:21:28 INFO BlockManagerMaster: BlockManagerMaster stopped
+26/04/27 02:21:28 INFO OutputCommitCoordinator$OutputCommitCoordinatorEndpoint: OutputCommitCoordinator stopped!
+26/04/27 02:21:28 INFO SparkContext: Successfully stopped SparkContext
+26/04/27 02:21:28 INFO ShutdownHookManager: Shutdown hook called
+26/04/27 02:21:28 INFO ShutdownHookManager: Deleting directory /tmp/spark-39196d51-ea71-4c8a-a34f-fe57cc93a794
+26/04/27 02:21:28 INFO ShutdownHookManager: Deleting directory /tmp/spark-53aa990f-1e34-45e9-b211-23a1b54f43cb
